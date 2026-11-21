@@ -10,7 +10,8 @@ shop##.czlll-rlselse 
 shop#?#.van-tab:has-text(Taruhan) 
 shop#?#[data-v-782d08fc] 
 shop#?#[data-v-65c1f74c] 
-shop#?#[data-v-ee857c74] 
+shop#?#[data-v-ee857c74]
+xyz##.czlll-rlselse
 xyz#?#[data-v-65c1f74c]  
 xyz#?#[data-v-6d90cc90] 
 cfd##.czlll-rlselse
