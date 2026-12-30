@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ultimate Personal Blocker
 // @namespace    https://github.com/Abealkindy/custom-ad-block-lists
-// @version      1.13.1
+// @version      1.14.0
 // @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
 // @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
 // @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
@@ -23,7 +23,7 @@
 // @match        *://*.asurascans.com/*
 // @match        *://*.genztoons.org/*
 // @include      /^https?:\/\/([^\/]+\.)?(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jala(?:live|hs|[a-z]{0,2}\d)|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
-// @include      /^https?:\/\/[^\/]*(komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id)[^\/]*\//
+// @include      /^https?:\/\/[^\/]*(komik|\btheblank\.net|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id)[^\/]*\//
 // @exclude      /^https?:\/\/([^\/]+\.)?(webtoons|shueisha|mangatoon|tappytoon|lezhin|lezhinus|comixology|cartoonnetwork|comico)\.[a-z.]+(:\d+)?\//
 // @run-at       document-start
 // @inject-into  auto
@@ -47,12 +47,17 @@
     lockReels: true,           // no scrolling from one reel to the next (Facebook, Instagram, X video viewer)
     loopReels: true,           // repeat the current reel instead of moving on
     blockComicAds: true,       // betting banners, floating ads and pop-ups on comic sites, known or new
+    fightAntiAdblock: true,    // comic and streaming sites: ad blocker checks and warnings, blocked right-click, hidden boxes
     blockStreamPopups: true,   // stop streaming sites from opening new windows
   };
 
+  // Random marker names on every page load, so a site cannot look for this script by name.
+  const mark = () => 'data-' + String.fromCharCode(97 + Math.floor(Math.random() * 26)) + Math.random().toString(36).slice(2, 10);
+  const M_TEXT = mark(), M_AD = mark(), M_REST = mark(), M_BET = mark();
+
   const host = location.hostname;
   const isHost = (d) => host === d || host.endsWith('.' + d);
-  const COMIC = /komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|ikiru|asura|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id/;
+  const COMIC = /komik|\btheblank\.net$|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|ikiru|asura|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id/;
   const STREAM = /(^|\.)(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jala(?:live|hs|[a-z]{0,2}\d)|jllive)[a-z0-9-]*\./;
   const ON = {
     x: isHost('x.com'),
@@ -146,6 +151,24 @@
       'a[rel~="nofollow"][href*="maxwin" i]',
       'a[rel~="nofollow"][href*="slot88" i]',
       'a[rel~="nofollow"][href*="slot777" i]',
+      '.fc-ab-root',
+      '.wp_adblock_detect',
+      '.adblocker-root',
+      '[class^="chp_ads_block"]',
+      '[id^="chp_ads_block"]',
+      '#adblock-modal',
+      '.adblock-modal',
+      '#adblock-overlay',
+      '.adblock-overlay',
+      '#adblock-popup',
+      '.adblock-popup',
+      '#adblock-notice',
+      '.adblock-notice',
+      '#adblock-warning',
+      '.adblock-warning',
+      '.header-showcase-cell',
+      '.section-showcase-pair',
+      '.showcase-mount:has(> a[href^="http"] > img)',
     ], [
     ]],
     [['shop'], [
@@ -522,6 +545,16 @@
       '[id="home-main"] > div:has(.embla-trending)',
     ], [
     ]],
+    [['~ikiru'], [
+      '.header-showcase',
+      '.showcase-slot',
+      'aside:has(.sticky-showcase-close)',
+    ], [
+    ]],
+    [['~ikiru', '~komikstation', '~mgkomik', '~kiryuu', '~komikcast', '~komikindo', '~komiku', '~bacakomik', '~manhwaindo', '~westmanga', '~komikav', '~lumoskomik', '~kombatch', '~soulscans', '~noromax', '~ainzscans', '~cosmicscans', '~mangaku', '~shinigami', '~manhwalist', '~mangatale', '~doujindesu', '~manhwadesu', '~sektedoujin'], [
+      'a[href^="http"]:not([href*="discord"]):not([href*="t.me/"]):not([href*="telegram"]):not([href*="trakteer"]):not([href*="saweria"]):not([href*="facebook.com"]):not([href*="whatsapp"]):not([href*="wa.me"]):not([href*="ko-fi"]):not([href*="fansku"]):not([href*="/donat"]):has(img[src*=".gif" i])',
+    ], [
+    ]],
     [['ikiru.wtf'], [
       '.blox.mlb.kln',
       '.max-w-7xl.w-full.mx-auto',
@@ -557,9 +590,9 @@
   const textRules = active.flatMap(([, , text]) => text);
 
   // ---------------------------------------------------------------- hiding with CSS
-  const HIDDEN = 'data-upb-hidden';
+  const HIDDEN = M_TEXT;
   // Instagram measures its posts while scrolling. Hiding a whole post makes the page jump, so hide what is inside it.
-  const css = ['[' + HIDDEN + '],[data-upb-ad],[data-upb-rest],' + (ON.ig ? '[data-upb-bet] > div' : '[data-upb-bet]') + '{display:none!important}'].concat(
+  const css = ['[' + HIDDEN + '],[' + M_AD + '],[' + M_REST + '],' + (ON.ig ? '[' + M_BET + '] > div' : '[' + M_BET + ']') + '{display:none!important}'].concat(
     cssRules.map((r) => (r.endsWith('}') ? r : r + '{display:none!important}'))
   );
   let sheet = null;
@@ -584,6 +617,86 @@
       styleTag.textContent = css.join('\n');
       parent.appendChild(styleTag);
     }
+  }
+
+  // ---------------------------------------------------------------- anti-adblock (comic and streaming sites)
+  const GUARD = CONFIG.fightAntiAdblock && (ON.comic || ON.stream);
+  const WALL = /ad ?-?block|pemblokir iklan|(matikan|nonaktifkan).{0,40}(iklan|blocker)|(disable|turn off|pause).{0,40}(ad ?-?block|blocker)/i;
+
+  // Cloudflare's "verify you are human" page must see an untouched browser, or it never lets you through.
+  function isHumanCheck() {
+    return /[?&]__cf_chl/.test(location.search) || /^just a moment/i.test(document.title) ||
+      [...document.scripts].some((x) => /\/challenge-platform\/.*orchestrate/.test(x.src) || /_cf_chl_opt/.test(x.textContent));
+  }
+  // Runs before the page's own scripts, but only once it is clear which kind of page this is.
+  function onRealPage(start) {
+    const ready = () => document.body || document.querySelector('script, title');
+    if (ready()) { if (!isHumanCheck()) start(); return; }
+    const watch = new MutationObserver(() => {
+      if (!ready()) return;
+      watch.disconnect();
+      if (!isHumanCheck()) start();
+    });
+    watch.observe(document, { childList: true, subtree: true });
+  }
+
+  if (GUARD) onRealPage(() => {
+    // The Blank: stop the small inline script that loads its pop-up ads (same method as AdGuard's list).
+    if (isHost('theblank.net')) {
+      const create = document.createElement;
+      document.createElement = function () {
+        const from = document.currentScript;
+        if (from && !from.src && from.textContent.includes('l.parentNode.insertBefore(s')) throw new ReferenceError('blocked ad loader');
+        return create.apply(this, arguments);
+      };
+    }
+
+    // Answer the well-known checks with "no ad blocker here".
+    const fixed = (name, value) => {
+      try { Object.defineProperty(window, name, { configurable: true, get: () => value, set() {} }); } catch (e) { /* already taken */ }
+    };
+    fixed('canRunAds', true);
+    fixed('isAdBlockActive', false);
+    function NoBlocker() {}
+    Object.assign(NoBlocker.prototype, {
+      onDetected() { return this; },
+      onNotDetected(fn) { if (typeof fn === 'function') setTimeout(fn, 1); return this; },
+      on(found, fn) { if (!found && typeof fn === 'function') setTimeout(fn, 1); return this; },
+      setOption() { return this; }, check() { return true; }, clearEvent() {}, emitEvent() { return this; },
+    });
+    for (const n of ['FuckAdBlock', 'BlockAdBlock', 'SniffAdBlock']) fixed(n, NoBlocker);
+    for (const n of ['fuckAdBlock', 'blockAdBlock', 'sniffAdBlock']) fixed(n, new NoBlocker());
+
+    // Ads inside a sealed box (shadow DOM) are out of reach of normal rules, so put the rules inside it too.
+    const attach = Element.prototype.attachShadow;
+    if (attach) Element.prototype.attachShadow = function () {
+      const root = attach.apply(this, arguments);
+      try { applyStyles(); if (sheet) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]; } catch (e) { /* leave it */ }
+      return root;
+    };
+
+    // Right-click and F12 keep working, so you can always inspect an ad.
+    window.addEventListener('contextmenu', (e) => e.stopImmediatePropagation(), true);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && /^[ijc]$/i.test(e.key))) e.stopImmediatePropagation();
+    }, true);
+    // Some sites remove the hiding rules again. Put them back.
+    setInterval(applyStyles, 2000);
+  });
+
+  // Hides a "turn off your ad blocker" layer that covers the page. Never touches one with a player or a login box.
+  function removeWalls() {
+    if (!GUARD || !document.body) return;
+    let found = false;
+    for (const el of document.querySelectorAll('body > *, body > * > *')) {
+      if (el.hasAttribute(M_AD) || !el.textContent || el.textContent.length > 1500 || !WALL.test(el.textContent)) continue;
+      if (getComputedStyle(el).position !== 'fixed' || el.querySelector('video, iframe, input[type="password"]')) continue;
+      const box = el.getBoundingClientRect();
+      if (box.width * box.height < innerWidth * innerHeight * 0.3) continue;
+      el.setAttribute(M_AD, '');
+      found = true;
+    }
+    if (found) for (const el of [document.documentElement, document.body]) el.style.setProperty('overflow', 'auto', 'important');
   }
 
   // ---------------------------------------------------------------- hiding by text
@@ -723,7 +836,7 @@
         const name = a.getAttribute('href').match(/^(?:https:\/\/(?:www\.)?(?:x|instagram)\.com)?\/([\w.]+)\/?$/);
         return name && bettors.has(name[1].toLowerCase()) && !!a.querySelector('img');
       });
-      if (hide !== post.hasAttribute('data-upb-bet')) post.toggleAttribute('data-upb-bet', hide);
+      if (hide !== post.hasAttribute(M_BET)) post.toggleAttribute(M_BET, hide);
     }
   }
 
@@ -834,7 +947,7 @@
   // ---------------------------------------------------------------- X "Discover more"
   // Hides the heading under a post's replies and every row after it.
   const DISCOVER = /^(discover more|more to explore|you might like|temukan lebih banyak|temukan lainnya)$/i;
-  const REST = 'data-upb-rest';
+  const REST = M_REST;
   let restPath = '';
   let restFrom = Infinity;
 
@@ -973,7 +1086,7 @@
   // Betting sites already known, plus every site a banner on this comic site has led to.
   const BAD_KEY = 'upb-ad-sites';
   const SHORTENER = /(^|\.)(cutt\.ly|bit\.ly|s\.id|tinyurl\.com|t\.ly|rebrand\.ly|shorturl\.at|linktr\.ee|heylink\.me|is\.gd)$/;
-  const badHosts = new Set(['100prod.com', 'akseskaiko.cam', 'bergurukecina.fun', 'akseskdslot.net', 'kdslot2226.online', 'goid.space', 'goratu.site', 'injd.site', 'kegz.site', 'menujupenta.site', 'orangarab.fun', 'terbangrusia.site', 'wolfgacor.org', 'dash26526.site', 'spb342.vip', 'spb126.com', 'seroja189.org', 'junimedclk.com', 'survey-twist.com', 'polymarket.com', 'kalshi.com', 'predictit.org', 'limitless.exchange', 'myriad.markets', 'manifold.markets', 'opinion.trade', 'predict.fun', 'sx.bet', 'augur.net', 'smarkets.com', 'matchbook.com', 'hedgehog.markets', 'novig.us', 'novig.com', 'prophetx.co', 'zeitgeist.pm', 'probable.markets', 'xo.market']);
+  const badHosts = new Set(['100prod.com', 'akseskaiko.cam', 'bergurukecina.fun', 'akseskdslot.net', 'kdslot2226.online', 'goid.space', 'goratu.site', 'injd.site', 'kegz.site', 'menujupenta.site', 'orangarab.fun', 'terbangrusia.site', 'wolfgacor.org', 'dash26526.site', 'spb342.vip', 'spb126.com', 'nawala.my', 'joiboy.ink', 'ketuaslotautohepi.xyz', 'menujupenta.site', 'terbangrusia.site', 'goratu.site', 'injd.site', 'seroja189.org', 'junimedclk.com', 'survey-twist.com', 'polymarket.com', 'kalshi.com', 'predictit.org', 'limitless.exchange', 'myriad.markets', 'manifold.markets', 'opinion.trade', 'predict.fun', 'sx.bet', 'augur.net', 'smarkets.com', 'matchbook.com', 'hedgehog.markets', 'novig.us', 'novig.com', 'prophetx.co', 'zeitgeist.pm', 'probable.markets', 'xo.market']);
   try { for (const h of JSON.parse(localStorage.getItem(BAD_KEY) || '[]')) badHosts.add(h); } catch (e) { /* start with the known ones */ }
 
   const hostOf = (url) => { try { return new URL(url, location.href).hostname; } catch (e) { return ''; } };
@@ -1022,14 +1135,14 @@
   function hideComicAds() {
     if (!ON.comic || !CONFIG.blockComicAds) return;
     findOwnHosts();
-    for (const a of document.querySelectorAll('a[href]:not([data-upb-ad])')) {
+    for (const a of document.querySelectorAll('a[href]:not([' + M_AD + '])')) {
       if (!isComicAd(a)) continue;
-      a.setAttribute('data-upb-ad', '');
+      a.setAttribute(M_AD, '');
       learnBadHost(realTarget(a.href));
       // Take the floating box around it too, with its close button, unless it holds real content.
       for (let el = a.parentElement; el && el !== document.body; el = el.parentElement) {
         if (getComputedStyle(el).position !== 'fixed') continue;
-        if (![...el.querySelectorAll('a[href]')].some((x) => !x.hasAttribute('data-upb-ad') && x.querySelector('img') && !isComicAd(x))) el.setAttribute('data-upb-ad', '');
+        if (![...el.querySelectorAll('a[href]')].some((x) => !x.hasAttribute(M_AD) && x.querySelector('img') && !isComicAd(x))) el.setAttribute(M_AD, '');
         break;
       }
     }
@@ -1072,7 +1185,7 @@
   let timer = 0;
   function run() {
     timer = 0;
-    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, hideBettors, hideComicAds, unlockReddit]) {
+    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, hideBettors, hideComicAds, removeWalls, unlockReddit]) {
       try { step(); } catch (e) { console.debug('[Ultimate Personal Blocker]', e); }
     }
   }

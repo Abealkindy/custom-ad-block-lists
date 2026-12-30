@@ -536,6 +536,20 @@ instagram.com#?#article > div:has-text(/(paid partnership|kemitraan berbayar) (w
 ||spb342.vip^$document
 ||spb126.com^
 ||spb126.com^$document
+||nawala.my^
+||nawala.my^$document
+||joiboy.ink^
+||joiboy.ink^$document
+||ketuaslotautohepi.xyz^
+||ketuaslotautohepi.xyz^$document
+||menujupenta.site^
+||menujupenta.site^$document
+||terbangrusia.site^
+||terbangrusia.site^$document
+||goratu.site^
+||goratu.site^$document
+||injd.site^
+||injd.site^$document
 ||seroja189.org^
 ||seroja189.org^$document
 ||junimedclk.com^
@@ -615,12 +629,39 @@ reddit.com##article:has(a[href^="/r/CryptoCurrency/" i], a[href^="/r/Bitcoin/" i
 ||xo.market^
 ||xo.market^$document
 ! throwaway betting sites, by the words in their address
-/^https?:\/\/[^\/?#]*(gacor|togel|maxwin|sbobet|spotbet|1xbet|slot(77|88|99|777|online|dana|qris|deposit)|judi(online|bola|slot)|(bandar|poker|domino)qq|polymarket|kalshi)[^\/?#]*([\/?#]|$)/$document,subdocument
+/^https?:\/\/[^\/?#]*(gacor|togel|maxwin|sbobet|spotbet|1xbet|ketuaslot|pentaslot|slot(77|88|99|777|online|dana|qris|deposit)|judi(online|bola|slot)|(bandar|poker|domino)qq|polymarket|kalshi)[^\/?#]*([\/?#]|$)/$document,subdocument
+
+! === "Turn off your ad blocker" messages from common tools ===
+##.fc-ab-root
+##.wp_adblock_detect
+##.adblocker-root
+##[class^="chp_ads_block"]
+##[id^="chp_ads_block"]
+###adblock-modal
+##.adblock-modal
+###adblock-overlay
+##.adblock-overlay
+###adblock-popup
+##.adblock-popup
+###adblock-notice
+##.adblock-notice
+###adblock-warning
+##.adblock-warning
 
 ! === iklan komik bajakan
 mgkomik.*##[src*="/content"]
 mgkomik.*##[rel*="nofollow"]
 mgkomik.*##div[id*="ads"]
+! Ikiru's banner boxes, whatever address it moves to
+##.header-showcase-cell
+##.section-showcase-pair
+##.showcase-mount:has(> a[href^="http"] > img)
+ikiru.*##.header-showcase
+ikiru.*##.showcase-slot
+ikiru.*##aside:has(.sticky-showcase-close)
+||ikiru.app/t/tester/
+! linked GIF banners on common comic sites, any domain ending (community and donation links stay)
+ikiru.*,komikstation.*,mgkomik.*,kiryuu.*,komikcast.*,komikindo.*,komiku.*,bacakomik.*,manhwaindo.*,westmanga.*,komikav.*,lumoskomik.*,kombatch.*,soulscans.*,noromax.*,ainzscans.*,cosmicscans.*,mangaku.*,shinigami.*,manhwalist.*,mangatale.*,doujindesu.*,manhwadesu.*,sektedoujin.*##a[href^="http"]:not([href*="discord"]):not([href*="t.me/"]):not([href*="telegram"]):not([href*="trakteer"]):not([href*="saweria"]):not([href*="facebook.com"]):not([href*="whatsapp"]):not([href*="wa.me"]):not([href*="ko-fi"]):not([href*="fansku"]):not([href*="/donat"]):has(img[src*=".gif" i])
 ikiru.wtf##.blox.mlb.kln
 ikiru.wtf##.max-w-7xl.w-full.mx-auto
 mangabats.com##.ads-contain-v2
