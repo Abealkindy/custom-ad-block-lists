@@ -12,17 +12,27 @@
 ! === streaming sites that keep changing address
 ! these rules have no address: they recognise the site by a file its page always loads,
 ! so they keep working when 808fubo30 becomes 808fubo31, or tigoals246 becomes tigoals247
-! 808fubo and tigoals (same site software)
-##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb
-##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-pc
-##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-mobile
-##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-list
-##html:has(> head > link[href$="/manifest-3rd.json"]) .odds
-##html:has(> head > link[href$="/manifest-3rd.json"]) .detail-left-odds
-##html:has(> head > link[href$="/manifest-3rd.json"]) .single-w4
-##html:has(> head > link[href$="/manifest-3rd.json"]) [href^="/campaign.html"]
-##html:has(> head > link[href$="/manifest-3rd.json"]) [href="/contact.html"]
-##html:has(> head > link[href$="/manifest-3rd.json"]) .vjs-poster
+! 808fubo, tigoals, 808ball, keelalive, livesports808 and others (same site software)
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .gg-list
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .odds
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .detail-left-odds
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .single-w4
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) [href^="/campaign.html"]
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) [href="/contact.html"]
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .vjs-poster
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-odds
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-tips
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-ai
+##html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) a[href^="/tips.html"]
+! ad boxes with names only this software uses, so they need no fingerprint
+##[id^="item-gg-"]
+##.ata-class
+##.gg-tb
+##.gg-tb-pc
+##.gg-tb-mobile
+##.gg-cat-bnner
+##.gg-popunder
+||novaads.app^
 ! rbtvplus
 ##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .swZE09
 ##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .YrQg2U

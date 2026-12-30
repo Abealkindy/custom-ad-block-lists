@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ultimate Personal Blocker
 // @namespace    https://github.com/Abealkindy/custom-ad-block-lists
-// @version      1.9.0
+// @version      1.10.0
 // @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
 // @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
 // @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
@@ -22,7 +22,7 @@
 // @match        *://*.manhwahentai.me/*
 // @match        *://*.asurascans.com/*
 // @match        *://*.genztoons.org/*
-// @include      /^https?:\/\/([^\/]+\.)?(808fubo|tigoals|rbtvplus|jalahs|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
+// @include      /^https?:\/\/([^\/]+\.)?(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jalahs|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
 // @include      /^https?:\/\/[^\/]*(komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id)[^\/]*\//
 // @exclude      /^https?:\/\/([^\/]+\.)?(webtoons|shueisha|mangatoon|tappytoon|lezhin|lezhinus|comixology|cartoonnetwork|comico)\.[a-z.]+(:\d+)?\//
 // @run-at       document-start
@@ -53,6 +53,7 @@
   const host = location.hostname;
   const isHost = (d) => host === d || host.endsWith('.' + d);
   const COMIC = /komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|ikiru|asura|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id/;
+  const STREAM = /(^|\.)(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jalahs|jllive)[a-z0-9-]*\./;
   const ON = {
     x: isHost('x.com'),
     fb: isHost('facebook.com'),
@@ -60,7 +61,7 @@
     reddit: isHost('reddit.com'),
     yt: isHost('youtube.com'),
     comic: COMIC.test(host),
-    stream: /(^|\.)(808fubo|tigoals|rbtvplus|jalahs|jllive)[a-z0-9-]*\./.test(host),
+    stream: STREAM.test(host),
   };
 
   // ---------------------------------------------------------------- rules
@@ -70,16 +71,24 @@
   // Text rule: [selector, text or /pattern/, ancestor to hide (optional)].
   const RULES = [
     [['*'], [
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-pc',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-mobile',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-list',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .odds',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .detail-left-odds',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .single-w4',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) [href^="/campaign.html"]',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) [href="/contact.html"]',
-      'html:has(> head > link[href$="/manifest-3rd.json"]) .vjs-poster',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .gg-list',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .odds',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .detail-left-odds',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .single-w4',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) [href^="/campaign.html"]',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) [href="/contact.html"]',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) .vjs-poster',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-odds',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-tips',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) #tab-ai',
+      'html:has(> head > link[rel="manifest"]:is([href$="/manifest-1st.json"], [href$="/manifest-2nd.json"], [href$="/manifest-3rd.json"], [href*="/manifest-"][href$="th.json"])) a[href^="/tips.html"]',
+      '[id^="item-gg-"]',
+      '.ata-class',
+      '.gg-tb',
+      '.gg-tb-pc',
+      '.gg-tb-mobile',
+      '.gg-cat-bnner',
+      '.gg-popunder',
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .swZE09',
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .YrQg2U',
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .flss.MLgvpn',
@@ -883,7 +892,15 @@
   }
 
   // ---------------------------------------------------------------- streaming sites
-  if (CONFIG.blockStreamPopups && ON.stream) window.open = () => null;
+  if (CONFIG.blockStreamPopups && ON.stream) {
+    // The sites open their own match pages this way too, so those still work.
+    const openWindow = window.open;
+    window.open = function (url) {
+      let own = false;
+      try { const h = new URL(url, location.href).hostname; own = !!url && (h === host || STREAM.test(h)); } catch (e) { /* not a link */ }
+      return own ? openWindow.apply(this, arguments) : null;
+    };
+  }
 
   // ---------------------------------------------------------------- comic sites
   // Recognises betting ads by how they look, not by address: a banner that leads to another site.
