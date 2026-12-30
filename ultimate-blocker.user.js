@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ultimate Personal Blocker
 // @namespace    https://github.com/Abealkindy/custom-ad-block-lists
-// @version      1.4.0
+// @version      1.7.0
 // @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
 // @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
 // @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
@@ -39,7 +39,8 @@
     closeXPromos: true,        // close X Premium / SuperGrok pop-ups (also blocks subscribing)
     sportsOnly: true,          // X Explore opens on Sports, other tabs are hidden
     hideDiscoverMore: true,    // X: no "Discover more" posts under a post, no follow suggestions
-    hideAiMedia: true,         // remove posts whose photo or video is labelled as AI-made (X, Instagram)
+    hideAiMedia: true,         // remove posts whose photo or video is labelled or tagged as AI-made (X, Instagram)
+    hideBettingAccounts: true, // hide accounts with a betting company's badge, or betting promotion in their bio (X, Instagram)
     noShorts: true,            // open YouTube Shorts in the normal player, leave the Reels tabs
     lockReels: true,           // no scrolling from one reel to the next (Facebook, Instagram, X video viewer)
     loopReels: true,           // repeat the current reel instead of moving on
@@ -234,11 +235,14 @@
       '[aria-label="Open Grok Bot"]',
       '[aria-label="Grok Bot"]',
       'main li[data-index]:has(article a[href*="grok.com/imagine"])',
+      'main li[data-index]:has(article :is(a[href*="/hashtag/aiart" i], a[href*="/hashtag/aigenerated" i], a[href*="/hashtag/aigenerative" i], a[href*="/hashtag/aiimage" i], a[href*="/hashtag/aivideo" i], a[href*="/hashtag/aianimation" i], a[href*="/hashtag/aigirl" i], a[href*="/hashtag/aiphoto" i], a[href*="/hashtag/aiinfluencer" i], a[href*="/hashtag/aifilm" i], a[href*="/hashtag/aislop" i], a[href*="/hashtag/midjourney" i], a[href*="/hashtag/stablediffusion" i], a[href*="/hashtag/soraai" i], a[href*="/hashtag/sora2" i], a[href*="/hashtag/veo3" i], a[href*="/hashtag/klingai" i], a[href*="/hashtag/nanobanana" i], a[href*="/hashtag/grokimagine" i], a[href*="/hashtag/higgsfield" i], a[href*="/hashtag/texttovideo" i], a[href*="/hashtag/imagetovideo" i], a[href*="/hashtag/comfyui" i]))',
+      'main li[data-index]:has(article :is(a[href$="/Stake" i], a[href$="/Polymarket" i], a[href$="/Kalshi" i], a[href$="/DraftKings" i], a[href$="/FanDuel" i], a[href$="/bet365" i], a[href$="/BetMGM" i], a[href$="/PrizePicks" i], a[href$="/Roobet" i], a[href$="/rollbitcom" i], a[href$="/rainbetcom" i], a[href$="/Duelbits" i], a[href$="/gamdom" i], a[href$="/Betway" i], a[href$="/betfair" i], a[href$="/paddypower" i], a[href$="/williamhill" i], a[href$="/SkyBet" i], a[href$="/Unibet" i], a[href$="/1xbet" i], a[href$="/sbobet" i], a[href$="/dafabet" i]))',
     ], [
       ['button', /\b(with|Ask) Grok\b/],
       ['main article', /@grok\b/i],
       ['div[data-testid=cellInnerDiv]', 'Made with'],
       ['main article span', /^(Made with AI|Dibuat dengan AI)$/, 'article'],
+      ['main article', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
     ]],
     [['facebook.com'], [
       'div[class="x1lliihq"]:has(div[data-ad-rendering-role="cta-"])',
@@ -266,6 +270,7 @@
       'div[aria-posinset]:has([aria-label="Reels"]) {height: 0 !important; overflow: hidden !important;}',
       'a[href*="sk=reels_tab"]',
       'a[role="tab"][href*="/reels"]',
+      'div[aria-posinset]:has(a[href*="/hashtag/aiart" i], a[href*="/hashtag/aigenerated" i], a[href*="/hashtag/aigenerative" i], a[href*="/hashtag/aiimage" i], a[href*="/hashtag/aivideo" i], a[href*="/hashtag/aianimation" i], a[href*="/hashtag/aigirl" i], a[href*="/hashtag/aiphoto" i], a[href*="/hashtag/aiinfluencer" i], a[href*="/hashtag/aifilm" i], a[href*="/hashtag/aislop" i], a[href*="/hashtag/midjourney" i], a[href*="/hashtag/stablediffusion" i], a[href*="/hashtag/soraai" i], a[href*="/hashtag/sora2" i], a[href*="/hashtag/veo3" i], a[href*="/hashtag/klingai" i], a[href*="/hashtag/nanobanana" i], a[href*="/hashtag/grokimagine" i], a[href*="/hashtag/higgsfield" i], a[href*="/hashtag/texttovideo" i], a[href*="/hashtag/imagetovideo" i], a[href*="/hashtag/comfyui" i])',
     ], [
       ['div[class="x1lliihq"]', 'Commission eligible'],
       ['.m.vscroller.vscroller-snap.vscroller-snap-start.force-reset-scroll-height div[class="m bg-s8 vertically-snappable displayed"]', 'Sponsored'],
@@ -282,6 +287,13 @@
       ['div[class="m fixed-container bottom"]', 'Open app'],
       ['div[data-tracking-duration-id] .native-text > span', /^(Suggested for you|Suggested post|Disarankan untuk Anda|People you may know|Orang yang mungkin Anda kenal)/, 'div[data-tracking-duration-id]'],
       ['div[aria-posinset] span', /^(AI info|Info AI)$/, 'div[aria-posinset]'],
+      ['div[data-tracking-duration-id]', /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i],
+      ['div[aria-posinset]', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['div[class="x1lliihq"]', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['div[data-tracking-duration-id]', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['div[role="article"][aria-label]', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['div[aria-posinset]', /(paid partnership|kemitraan berbayar) (with|dengan) @?(stake|polymarket|kalshi|draftkings|fanduel|bet365|betmgm|prizepicks|roobet|rollbit|rainbet|betway|unibet|1xbet|1win|sbobet|dafabet)/i],
+      ['div[data-tracking-duration-id]', /(paid partnership|kemitraan berbayar) (with|dengan) @?(stake|polymarket|kalshi|draftkings|fanduel|bet365|betmgm|prizepicks|roobet|rollbit|rainbet|betway|unibet|1xbet|1win|sbobet|dafabet)/i],
     ]],
     [['instagram.com'], [
       'article:has(a[href^="https://www.facebook.com/ads/"]) {height: 0 !important; overflow: hidden !important;}',
@@ -295,10 +307,14 @@
       'div[class]:has(> div[class]:first-child > a[href="/explore/people/"])',
       'main a[href$="/reels/"]',
       'main a[href*="/reel/"]:has(img):not(article a)',
+      'article:has(a[href*="/explore/tags/aiart" i], a[href*="/explore/tags/aigenerated" i], a[href*="/explore/tags/aigenerative" i], a[href*="/explore/tags/aiimage" i], a[href*="/explore/tags/aivideo" i], a[href*="/explore/tags/aianimation" i], a[href*="/explore/tags/aigirl" i], a[href*="/explore/tags/aiphoto" i], a[href*="/explore/tags/aiinfluencer" i], a[href*="/explore/tags/aifilm" i], a[href*="/explore/tags/aislop" i], a[href*="/explore/tags/midjourney" i], a[href*="/explore/tags/stablediffusion" i], a[href*="/explore/tags/soraai" i], a[href*="/explore/tags/sora2" i], a[href*="/explore/tags/veo3" i], a[href*="/explore/tags/klingai" i], a[href*="/explore/tags/nanobanana" i], a[href*="/explore/tags/grokimagine" i], a[href*="/explore/tags/higgsfield" i], a[href*="/explore/tags/texttovideo" i], a[href*="/explore/tags/imagetovideo" i], a[href*="/explore/tags/comfyui" i])',
+      'article:has(a[href="/stake/" i], a[href="/polymarket/" i], a[href="/kalshi/" i], a[href="/draftkings/" i], a[href="/fanduel/" i], a[href="/bet365/" i], a[href="/betmgm/" i], a[href="/prizepicks/" i], a[href="/roobet/" i], a[href="/rollbitcom/" i], a[href="/rainbetcom/" i], a[href="/duelbits/" i], a[href="/gamdom/" i], a[href="/betway/" i], a[href="/betfair/" i], a[href="/paddypower/" i], a[href="/williamhill/" i], a[href="/skybet/" i], a[href="/unibet/" i], a[href="/1xbet/" i], a[href="/sbobet/" i], a[href="/dafabet/" i])',
     ], [
       ['article span', /^(Sponsored|Bersponsor|Ad|Iklan)$/, 'article'],
       ['article span', /^(Suggested for you|Disarankan untuk Anda)$/, 'article'],
       ['article span', /^(AI info|Info AI)$/, 'article'],
+      ['article', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['article', /(paid partnership|kemitraan berbayar) (with|dengan) @?(stake|polymarket|kalshi|draftkings|fanduel|bet365|betmgm|prizepicks|roobet|rollbit|rainbet|betway|unibet|1xbet|1win|sbobet|dafabet)/i],
     ]],
     [['reddit.com'], [
       'article:has(> shreddit-ad-post)',
@@ -331,8 +347,11 @@
       '.search-answers-preview-section',
       'main > div:has(conversation-snapshot-text-clamp)',
       '#search-dropdown-results-container > div:has(svg[icon-name="trend"])',
+      'article:has(a[href^="/r/aiArt/" i], a[href^="/r/AIGeneratedArt/" i], a[href^="/r/aivideo/" i], a[href^="/r/midjourney/" i], a[href^="/r/StableDiffusion/" i], a[href^="/r/SoraAi/" i], a[href^="/r/dalle2/" i], a[href^="/r/comfyui/" i])',
+      'article:has(a[href^="/r/sportsbook/" i], a[href^="/r/sportsbetting/" i], a[href^="/r/gambling/" i], a[href^="/r/onlinegambling/" i], a[href^="/r/Polymarket/" i], a[href^="/r/Kalshi/" i], a[href^="/r/PrizePicks/" i], a[href^="/r/dfsports/" i])',
     ], [
       ['article [slot="credit-bar"] span', /^\s*(Suggested for you|Because you|Similar to r\/|Popular (near|on) )/, 'article'],
+      ['article', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
     ]],
     [['web.whatsapp.com'], [
       'div:has(> button[data-navbar-item][aria-label="Status"])',
@@ -399,6 +418,18 @@
       'ytm-mealbar.mealbar-promo-renderer',
     ], [
       ['ytd-expandable-metadata-renderer', /^\s*(AI )?Summary/],
+      ['ytd-rich-item-renderer :is(h3, h4)', /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i, 'ytd-rich-item-renderer'],
+      ['ytd-video-renderer :is(h3, h4)', /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i, 'ytd-video-renderer'],
+      ['yt-lockup-view-model :is(h3, h4)', /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i, 'yt-lockup-view-model'],
+      ['ytm-video-with-context-renderer :is(h3, h4)', /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i, 'ytm-video-with-context-renderer'],
+      ['ytd-rich-item-renderer', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['ytd-video-renderer', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['yt-lockup-view-model', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['ytm-video-with-context-renderer', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['ytd-comment-view-model', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['ytm-comment-renderer', /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i],
+      ['ytd-comment-view-model', /(\uD835[\uDC00-\uDFFF]){4}/],
+      ['ytm-comment-renderer', /(\uD835[\uDC00-\uDFFF]){4}/],
     ]],
     [['~mgkomik'], [
       '#trendingBox',
@@ -451,7 +482,7 @@
 
   // ---------------------------------------------------------------- hiding with CSS
   const HIDDEN = 'data-upb-hidden';
-  const css = ['[' + HIDDEN + '],[data-upb-rest]{display:none!important}'].concat(
+  const css = ['[' + HIDDEN + '],[data-upb-rest],[data-upb-bet]{display:none!important}'].concat(
     cssRules.map((r) => (r.endsWith('}') ? r : r + '{display:none!important}'))
   );
   let sheet = null;
@@ -485,7 +516,8 @@
     for (const [selector, text, ancestor] of textRules) {
       for (const el of document.querySelectorAll(selector)) {
         const content = el.textContent;
-        if (!(text instanceof RegExp ? text.test(content) : content.includes(text))) continue;
+        // Spam often uses look-alike letters, so test the plain version of the text too.
+        if (!(text instanceof RegExp ? text.test(content) || text.test(content.normalize('NFKC')) : content.includes(text))) continue;
         const target = ancestor ? el.closest(ancestor) : el;
         if (target) found.add(target);
       }
@@ -498,7 +530,7 @@
   }
 
   // ---------------------------------------------------------------- removing ads from data
-  const AD_HINT = /sponsored_data|SponsoredData|MarketplaceFeedAdStory|instream_video_ads|xdt_injected_|"ad_id"|promoted_?[mM]etadata|"promoted-|tweetdetailrelatedtweets-|who-to-follow-|"has_ai_generated_media":true|"grok_post_id":"|gen_ai_detection_method|attribution_label_text/;
+  const AD_HINT = /sponsored_data|SponsoredData|MarketplaceFeedAdStory|instream_video_ads|xdt_injected_|"ad_id"|promoted_?[mM]etadata|"promoted-|tweetdetailrelatedtweets-|who-to-follow-|"has_ai_generated_media":true|"grok_post_id":"|gen_ai_detection_method|attribution_label_text|highlighted_label|profile_bio|brand_partner|sponsor_tags|"biography"|#ai|#midjourney|#stablediffusion|#sora|#veo3|#kling|#nanobanana|#grokimagine|#higgsfield|#texttovideo|#imagetovideo|#comfyui/i;
   const isObject = (v) => v !== null && typeof v === 'object';
 
   function isAdNode(node) {
@@ -536,17 +568,88 @@
     return /"has_ai_generated_media":true|"grok_post_id":"[^"]/.test(JSON.stringify(entry));
   }
 
+  const AI_TAG = /#(aiart|aigenerated|aigenerative|aiimage|aivideo|aianimation|aigirl|aiphoto|aiinfluencer|aifilm|aislop|midjourney|stablediffusion|soraai|sora2|veo3|klingai|nanobanana|grokimagine|higgsfield|texttovideo|imagetovideo|comfyui)/i;
+
   function isAiMedia(node) {
     if (!CONFIG.hideAiMedia || !ON.ig || !isObject(node)) return false;
     const media = node.media || (node.explore_story && node.explore_story.media) || node;
     const found = media.gen_ai_detection_method;
     const method = isObject(found) ? found.detection_method : found;
+    if (media.caption && typeof media.caption.text === 'string' && AI_TAG.test(media.caption.text)) return true;
     return (typeof method === 'string' && method !== '' && method !== 'NONE') ||
       !!(media.ai_label_info && media.ai_label_info.attribution_label_text);
   }
 
-  const dropEntry = (e) => isPromotedEntry(e) || isAiEntry(e);
-  const dropEdge = (e) => isObject(e) && (isAdNode(e.node) || isAiMedia(e.node));
+  // ---------------------------------------------------------------- accounts tied to betting companies
+  const BET = /slot ?gacor|gacor hari ini|situs (slot|gacor|togel)|link (slot|gacor)|slot (online|deposit|dana|qris|pulsa|thailand|88|777)|max ?win|(bandar|agen|prediksi|bocoran) togel|togel (online|hongkong|singapore|sgp|hk|sdy)|agen (judi|slot|bola)|daftar slot|#(slot|togel|judibola|judislot|casino|betting|gambling|sportsbetting|bettingtips)|rtp (live|slot)|scatter hitam|pragmatic play|gates of olympus|mahjong ways|sweet bonanza|starlight princess|mix parlay|parlay (hari ini|of the day|picks?)|sbobet|sv388|1xbet|22bet|bet365|dafabet|melbet|betway|mostbet|parimatch|betmgm|draftkings|fanduel|roobet|rollbit|bc\.game|(^|[^a-z])stake\.com|polymarket|kalshi|online casino|casino bonus|sportsbook|bet ?slip|betting (tips|odds|picks)|free bets/i;
+  const BET_ORG = /(^|[^a-z0-9])(stake|stakecom|polymarket|kalshi|draftkings|dksportsbook|fanduel|fdsportsbook|bet365|betmgm|prizepicks|roobet|rollbit|rollbitcom|rainbet|rainbetcom|duelbits|gamdom|bc\.?game|betway|betfair|paddypower|william ?hill|sky ?bet|unibet|1xbet|1win|22bet|melbet|mostbet|parimatch|sbobet|dafabet)([^a-z0-9]|$)/i;
+  const BET_KEY = 'upb-betting-accounts';
+  let bettors = new Set();
+  try { bettors = new Set(JSON.parse(localStorage.getItem(BET_KEY) || '[]')); } catch (e) { /* start empty */ }
+
+  function handleOf(u) {
+    const h = (u.core && u.core.screen_name) || (u.legacy && u.legacy.screen_name) || u.screen_name || u.username;
+    return typeof h === 'string' ? h.toLowerCase() : '';
+  }
+  const textOf = (v) => (v ? JSON.stringify(v).normalize('NFKC') : '');
+
+  // Remembers accounts by badge or bio, and forgets them once a new bio is clean.
+  function learnBettors(root) {
+    let changed = false;
+    const stack = [root];
+    while (stack.length) {
+      const o = stack.pop();
+      if (!isObject(o)) continue;
+      const handle = Array.isArray(o) ? '' : handleOf(o);
+      if (handle) {
+        const badge = textOf(o.identity_profile_labels_highlighted_label) + textOf(o.affiliates_highlighted_label);
+        const bio = textOf(o.profile_bio) + textOf(o.legacy && o.legacy.description) + textOf(o.biography) + textOf(o.bio_links);
+        if (BET_ORG.test(badge) || BET.test(bio)) {
+          if (!bettors.has(handle)) { bettors.add(handle); changed = true; }
+        } else if (badge && bio && bettors.delete(handle)) changed = true;
+      }
+      for (const key in o) if (isObject(o[key])) stack.push(o[key]);
+    }
+    if (!changed) return;
+    try { localStorage.setItem(BET_KEY, JSON.stringify([...bettors].slice(-3000))); } catch (e) { /* not saved */ }
+  }
+
+  // True if the post, or a post it quotes or reposts, is by such an account or paid for by a betting company.
+  function isBetting(node) {
+    if (!CONFIG.hideBettingAccounts) return false;
+    const stack = [node];
+    while (stack.length) {
+      const o = stack.pop();
+      if (!isObject(o)) continue;
+      if (!Array.isArray(o)) {
+        const handle = handleOf(o);
+        if (handle && bettors.has(handle)) return true;
+        if (BET_ORG.test(textOf(o.brand_partner) + textOf(o.brand_user_results) + textOf(o.sponsor_tags))) return true;
+      }
+      for (const key in o) if (isObject(o[key])) stack.push(o[key]);
+    }
+    return false;
+  }
+
+  function isBettingEntry(e) {
+    const id = isObject(e) && (e.entry_id || e.entryId);
+    return typeof id === 'string' && !(e.content && e.content.items) && isBetting(e);
+  }
+
+  // Posts already on the page, or loaded in a way the data step did not see.
+  function hideBettors() {
+    if (!CONFIG.hideBettingAccounts || !(ON.x || ON.ig)) return;
+    for (const post of document.querySelectorAll('article')) {
+      const hide = [...post.querySelectorAll('a[href]')].some((a) => {
+        const name = a.getAttribute('href').match(/^(?:https:\/\/(?:www\.)?(?:x|instagram)\.com)?\/([\w.]+)\/?$/);
+        return name && bettors.has(name[1].toLowerCase()) && !!a.querySelector('img');
+      });
+      if (hide !== post.hasAttribute('data-upb-bet')) post.toggleAttribute('data-upb-bet', hide);
+    }
+  }
+
+  const dropEntry = (e) => isBettingEntry(e) || isPromotedEntry(e) || isAiEntry(e);
+  const dropEdge = (e) => isObject(e) && (isAdNode(e.node) || isAiMedia(e.node) || (ON.ig && isBetting(e.node)));
 
   function removeAds(root) {
     const stack = [root];
@@ -575,7 +678,10 @@
   }
 
   function cleanData(data) {
-    try { return removeAds(data); } catch (e) { return data; }
+    try {
+      if (CONFIG.hideBettingAccounts && (ON.x || ON.ig)) learnBettors(data);
+      return removeAds(data);
+    } catch (e) { return data; }
   }
 
   if (CONFIG.removeAdsFromData && (ON.x || ON.fb || ON.ig)) {
@@ -752,7 +858,7 @@
   let timer = 0;
   function run() {
     timer = 0;
-    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, unlockReddit]) {
+    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, hideBettors, unlockReddit]) {
       try { step(); } catch (e) { console.debug('[Ultimate Personal Blocker]', e); }
     }
   }
