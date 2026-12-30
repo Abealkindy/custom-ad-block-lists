@@ -447,6 +447,81 @@ facebook.com#?#div[aria-posinset]:has-text(/(paid partnership|kemitraan berbayar
 facebook.com#?#div[data-tracking-duration-id]:has-text(/(paid partnership|kemitraan berbayar) (with|dengan) @?(stake|polymarket|kalshi|draftkings|fanduel|bet365|betmgm|prizepicks|roobet|rollbit|rainbet|betway|unibet|1xbet|1win|sbobet|dafabet)/i)
 instagram.com#?#article:has-text(/(paid partnership|kemitraan berbayar) (with|dengan) @?(stake|polymarket|kalshi|draftkings|fanduel|bet365|betmgm|prizepicks|roobet|rollbit|rainbet|betway|unibet|1xbet|1win|sbobet|dafabet)/i)
 
+! === Betting banners on any comic site (no addresses, so new and moved sites are covered) ===
+! ad boxes shared by the themes these sites use
+##.blox.mlb.kln
+##.blox.kln
+###teaser3:has(.kln)
+###floatAd.float-ad
+##.ad-slot:has(a[rel~="sponsored"])
+##.iniiklan
+##.ads-header-1
+! linked banners named after slots, togel and similar
+##a[rel~="nofollow"]:has(img[alt*="gacor" i])
+##a[rel~="nofollow"]:has(img[src*="gacor" i])
+##a[rel~="nofollow"]:has(img[alt*="togel" i])
+##a[rel~="nofollow"]:has(img[src*="togel" i])
+##a[rel~="nofollow"]:has(img[alt*="maxwin" i])
+##a[rel~="nofollow"]:has(img[src*="maxwin" i])
+##a[rel~="nofollow"]:has(img[alt*="casino" i])
+##a[rel~="nofollow"]:has(img[src*="casino" i])
+##a[rel~="nofollow"]:has(img[alt*="judi" i])
+##a[rel~="nofollow"]:has(img[src*="judi" i])
+##a[rel~="nofollow"]:has(img[alt*="slot" i])
+##a[rel~="nofollow"]:has(img[src*="slot" i])
+##a[rel~="nofollow"]:has(img[alt*="jackpot" i])
+##a[rel~="nofollow"]:has(img[src*="jackpot" i])
+##a[href*="gacor" i][target="_blank"]:has(img)
+##a[href*="togel" i][target="_blank"]:has(img)
+##a[href*="maxwin" i][target="_blank"]:has(img)
+##a[rel~="sponsored"]:has(img[src*=".gif" i])
+##iframe[src*="gacor" i]
+
+! === Betting and ad sites that comic sites send you to ===
+! first line blocks requests, second line ($document) blocks opening the page itself
+||100prod.com^
+||100prod.com^$document
+||akseskaiko.cam^
+||akseskaiko.cam^$document
+||bergurukecina.fun^
+||bergurukecina.fun^$document
+||akseskdslot.net^
+||akseskdslot.net^$document
+||kdslot2226.online^
+||kdslot2226.online^$document
+||goid.space^
+||goid.space^$document
+||goratu.site^
+||goratu.site^$document
+||injd.site^
+||injd.site^$document
+||kegz.site^
+||kegz.site^$document
+||menujupenta.site^
+||menujupenta.site^$document
+||orangarab.fun^
+||orangarab.fun^$document
+||terbangrusia.site^
+||terbangrusia.site^$document
+||wolfgacor.org^
+||wolfgacor.org^$document
+||dash26526.site^
+||dash26526.site^$document
+||seroja189.org^
+||seroja189.org^$document
+||junimedclk.com^
+||junimedclk.com^$document
+||survey-twist.com^
+||survey-twist.com^$document
+! server that hosts the betting banner images
+||klikcdn.com^
+! links to betting sites by name, wherever they appear as an advert
+##a[rel~="nofollow"][href*="gacor" i]
+##a[rel~="nofollow"][href*="togel" i]
+##a[rel~="nofollow"][href*="maxwin" i]
+##a[rel~="nofollow"][href*="slot88" i]
+##a[rel~="nofollow"][href*="slot777" i]
+
 ! === iklan komik bajakan
 mgkomik.*##[src*="/content"]
 mgkomik.*##[rel*="nofollow"]

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ultimate Personal Blocker
 // @namespace    https://github.com/Abealkindy/custom-ad-block-lists
-// @version      1.7.0
+// @version      1.9.0
 // @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
 // @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
 // @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
@@ -23,6 +23,8 @@
 // @match        *://*.asurascans.com/*
 // @match        *://*.genztoons.org/*
 // @include      /^https?:\/\/([^\/]+\.)?(808fubo|tigoals|rbtvplus|jalahs|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
+// @include      /^https?:\/\/[^\/]*(komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id)[^\/]*\//
+// @exclude      /^https?:\/\/([^\/]+\.)?(webtoons|shueisha|mangatoon|tappytoon|lezhin|lezhinus|comixology|cartoonnetwork|comico)\.[a-z.]+(:\d+)?\//
 // @run-at       document-start
 // @inject-into  auto
 // @grant        none
@@ -44,17 +46,20 @@
     noShorts: true,            // open YouTube Shorts in the normal player, leave the Reels tabs
     lockReels: true,           // no scrolling from one reel to the next (Facebook, Instagram, X video viewer)
     loopReels: true,           // repeat the current reel instead of moving on
+    blockComicAds: true,       // betting banners, floating ads and pop-ups on comic sites, known or new
     blockStreamPopups: true,   // stop streaming sites from opening new windows
   };
 
   const host = location.hostname;
   const isHost = (d) => host === d || host.endsWith('.' + d);
+  const COMIC = /komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|ikiru|asura|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id/;
   const ON = {
     x: isHost('x.com'),
     fb: isHost('facebook.com'),
     ig: isHost('instagram.com'),
     reddit: isHost('reddit.com'),
     yt: isHost('youtube.com'),
+    comic: COMIC.test(host),
     stream: /(^|\.)(808fubo|tigoals|rbtvplus|jalahs|jllive)[a-z0-9-]*\./.test(host),
   };
 
@@ -82,6 +87,37 @@
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="item"]',
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="tab-sports-more-item"]',
       '.czlll-rlselse',
+      '.blox.mlb.kln',
+      '.blox.kln',
+      '#teaser3:has(.kln)',
+      '#floatAd.float-ad',
+      '.ad-slot:has(a[rel~="sponsored"])',
+      '.iniiklan',
+      '.ads-header-1',
+      'a[rel~="nofollow"]:has(img[alt*="gacor" i])',
+      'a[rel~="nofollow"]:has(img[src*="gacor" i])',
+      'a[rel~="nofollow"]:has(img[alt*="togel" i])',
+      'a[rel~="nofollow"]:has(img[src*="togel" i])',
+      'a[rel~="nofollow"]:has(img[alt*="maxwin" i])',
+      'a[rel~="nofollow"]:has(img[src*="maxwin" i])',
+      'a[rel~="nofollow"]:has(img[alt*="casino" i])',
+      'a[rel~="nofollow"]:has(img[src*="casino" i])',
+      'a[rel~="nofollow"]:has(img[alt*="judi" i])',
+      'a[rel~="nofollow"]:has(img[src*="judi" i])',
+      'a[rel~="nofollow"]:has(img[alt*="slot" i])',
+      'a[rel~="nofollow"]:has(img[src*="slot" i])',
+      'a[rel~="nofollow"]:has(img[alt*="jackpot" i])',
+      'a[rel~="nofollow"]:has(img[src*="jackpot" i])',
+      'a[href*="gacor" i][target="_blank"]:has(img)',
+      'a[href*="togel" i][target="_blank"]:has(img)',
+      'a[href*="maxwin" i][target="_blank"]:has(img)',
+      'a[rel~="sponsored"]:has(img[src*=".gif" i])',
+      'iframe[src*="gacor" i]',
+      'a[rel~="nofollow"][href*="gacor" i]',
+      'a[rel~="nofollow"][href*="togel" i]',
+      'a[rel~="nofollow"][href*="maxwin" i]',
+      'a[rel~="nofollow"][href*="slot88" i]',
+      'a[rel~="nofollow"][href*="slot777" i]',
     ], [
     ]],
     [['shop'], [
@@ -482,7 +518,7 @@
 
   // ---------------------------------------------------------------- hiding with CSS
   const HIDDEN = 'data-upb-hidden';
-  const css = ['[' + HIDDEN + '],[data-upb-rest],[data-upb-bet]{display:none!important}'].concat(
+  const css = ['[' + HIDDEN + '],[data-upb-ad],[data-upb-rest],[data-upb-bet]{display:none!important}'].concat(
     cssRules.map((r) => (r.endsWith('}') ? r : r + '{display:none!important}'))
   );
   let sheet = null;
@@ -849,6 +885,123 @@
   // ---------------------------------------------------------------- streaming sites
   if (CONFIG.blockStreamPopups && ON.stream) window.open = () => null;
 
+  // ---------------------------------------------------------------- comic sites
+  // Recognises betting ads by how they look, not by address: a banner that leads to another site.
+  const SAFE_LINK = /(^|\.)(discord\.(gg|com)|discordapp\.com|t\.me|telegram\.(me|org)|facebook\.com|instagram\.com|x\.com|twitter\.com|tiktok\.com|youtube\.com|youtu\.be|whatsapp\.com|wa\.me|trakteer\.id|saweria\.co|ko-fi\.com|patreon\.com|paypal\.com|google\.com|apple\.com|mangadex\.org|myanimelist\.net|anilist\.co|mangaupdates\.com)$/;
+  const BET_BANNER = /gacor|slot|togel|maxwin|casino|judi|jackpot|sponsor|zeus|[a-z]{3,}(69|77|88|99|138|168|188|189|303|777)(?!\d)/i;
+  // kiryuu.io and v8.kiryuu.to count as the same site.
+  const siteName = (h) => h.split('.').slice(0, -1).map((p) => p.replace(/\d+/g, '')).sort((a, b) => b.length - a.length)[0] || h;
+
+  const siteLabel = (h) => h.split('.').slice(0, -1).sort((a, b) => b.length - a.length)[0] || h;
+
+  function leavesSite(url) {
+    try {
+      const u = new URL(url, location.href);
+      return /^https?:$/.test(u.protocol) && siteName(u.hostname) !== siteName(host) && !SAFE_LINK.test(u.hostname);
+    } catch (e) { return false; }
+  }
+
+  // An address the page links to 10 times or more is the site's own old or new address.
+  let ownHosts = new Set();
+  function findOwnHosts() {
+    const count = {};
+    for (const a of document.querySelectorAll('a[href]')) count[a.hostname] = (count[a.hostname] || 0) + 1;
+    ownHosts = new Set(Object.keys(count).filter((h) => count[h] >= 10));
+  }
+
+  // Betting sites already known, plus every site a banner on this comic site has led to.
+  const BAD_KEY = 'upb-ad-sites';
+  const SHORTENER = /(^|\.)(cutt\.ly|bit\.ly|s\.id|tinyurl\.com|t\.ly|rebrand\.ly|shorturl\.at|linktr\.ee|heylink\.me|is\.gd)$/;
+  const badHosts = new Set(['100prod.com', 'akseskaiko.cam', 'bergurukecina.fun', 'akseskdslot.net', 'kdslot2226.online', 'goid.space', 'goratu.site', 'injd.site', 'kegz.site', 'menujupenta.site', 'orangarab.fun', 'terbangrusia.site', 'wolfgacor.org', 'dash26526.site', 'seroja189.org', 'junimedclk.com', 'survey-twist.com']);
+  try { for (const h of JSON.parse(localStorage.getItem(BAD_KEY) || '[]')) badHosts.add(h); } catch (e) { /* start with the known ones */ }
+
+  const hostOf = (url) => { try { return new URL(url, location.href).hostname; } catch (e) { return ''; } };
+  function isBadHost(h) {
+    for (let p = h; p.includes('.'); p = p.slice(p.indexOf('.') + 1)) if (badHosts.has(p)) return true;
+    return false;
+  }
+  function learnBadHost(url) {
+    const h = hostOf(url);
+    if (!h || isBadHost(h) || ownHosts.has(h) || SHORTENER.test(h) || COMIC.test(h) || !leavesSite(url)) return;
+    badHosts.add(h);
+    try { localStorage.setItem(BAD_KEY, JSON.stringify([...badHosts].slice(-500))); } catch (e) { /* not saved */ }
+  }
+
+  // Follows links like /go?url=https://betting.site to the address inside them.
+  function realTarget(url) {
+    try {
+      for (const v of new URL(url, location.href).searchParams.values()) if (/^https?:\/\//i.test(v) && leavesSite(v)) return v;
+    } catch (e) { /* not a normal link */ }
+    return url;
+  }
+
+  // Text links: only a known betting site, or a name that is clearly one.
+  const BET_NAME = /gacor|togel|maxwin|slot|casino|judi|[a-z]{3,}(77|88|99|138|168|188|189|303|777)$/i;
+  function isBetLink(url) {
+    const to = realTarget(url);
+    if (!leavesSite(to)) return false;
+    const h = hostOf(to);
+    return isBadHost(h) || (!ownHosts.has(h) && !COMIC.test(h) && BET_NAME.test(siteLabel(h)));
+  }
+
+  function isComicAd(a) {
+    if (isBetLink(a.href)) return true;
+    if (!leavesSite(a.href)) return /\bsponsored\b/.test(a.rel) && !!a.querySelector('img, video');
+    const pics = [...a.querySelectorAll('img, video')];
+    if (!pics.length) return !a.textContent.trim() && getComputedStyle(a).position === 'fixed';   // invisible click trap
+    if (/\bsponsored\b/.test(a.rel) || a.querySelector('video')) return true;
+    return pics.some((p) => {
+      const info = [...p.attributes].filter((x) => /^(alt|title|src|data-.*src)$/.test(x.name)).map((x) => x.value).join(' ');
+      const w = Number(p.getAttribute('width')) || p.naturalWidth, h = Number(p.getAttribute('height')) || p.naturalHeight;
+      if (BET_BANNER.test(info + ' ' + a.hostname)) return true;
+      return !ownHosts.has(a.hostname) && (/\.gif\b/i.test(info) || BET_BANNER.test(a.href) || (h > 0 && w / h >= 4));
+    });
+  }
+
+  function hideComicAds() {
+    if (!ON.comic || !CONFIG.blockComicAds) return;
+    findOwnHosts();
+    for (const a of document.querySelectorAll('a[href]:not([data-upb-ad])')) {
+      if (!isComicAd(a)) continue;
+      a.setAttribute('data-upb-ad', '');
+      learnBadHost(realTarget(a.href));
+      // Take the floating box around it too, with its close button, unless it holds real content.
+      for (let el = a.parentElement; el && el !== document.body; el = el.parentElement) {
+        if (getComputedStyle(el).position !== 'fixed') continue;
+        if (![...el.querySelectorAll('a[href]')].some((x) => !x.hasAttribute('data-upb-ad') && x.querySelector('img') && !isComicAd(x))) el.setAttribute('data-upb-ad', '');
+        break;
+      }
+    }
+  }
+
+  if (ON.comic && CONFIG.blockComicAds) {
+    const open = window.open;
+    window.open = function (url) { return url && !leavesSite(url) ? open.apply(this, arguments) : null; };
+    // Clicks on an advert do nothing, even if it was added a moment ago.
+    let clicked = '', clickedAt = 0;
+    for (const type of ['click', 'auxclick']) {
+      window.addEventListener(type, (e) => {
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        if (isComicAd(a)) { stop(e); return; }
+        clicked = hostOf(a.href); clickedAt = Date.now();
+      }, true);
+    }
+    // Stops the page from sending this tab somewhere you did not click (Brave and Chrome).
+    if (window.navigation && window.navigation.addEventListener) {
+      window.navigation.addEventListener('navigate', (e) => {
+        const url = e.destination && e.destination.url;
+        if (!e.cancelable || !url || !leavesSite(url)) return;
+        const h = hostOf(url);
+        const wanted = h === clicked && Date.now() - clickedAt < 5000;
+        if (isBetLink(url) || (!wanted && !e.formData && !COMIC.test(h) && !ownHosts.has(h))) e.preventDefault();
+      });
+    }
+    // Scripts that "click" a hidden link to get around pop-up blockers.
+    const click = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () { if (!leavesSite(this.href)) click.call(this); };
+  }
+
   // ---------------------------------------------------------------- Reddit scroll locks
   function unlockReddit() {
     if (ON.reddit && document.body) document.body.classList.remove('scroll-disabled', 'rpl-scroll-lock', 'scroll-is-blocked');
@@ -858,7 +1011,7 @@
   let timer = 0;
   function run() {
     timer = 0;
-    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, hideBettors, unlockReddit]) {
+    for (const step of [leaveShorts, applyStyles, applyTextRules, closeXPromos, sportsOnly, hideDiscoverMore, hideBettors, hideComicAds, unlockReddit]) {
       try { step(); } catch (e) { console.debug('[Ultimate Personal Blocker]', e); }
     }
   }
