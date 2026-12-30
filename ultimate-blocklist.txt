@@ -109,6 +109,32 @@ x.com#$#html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-c
 x.com##li:has(> a[href^="/i/trending/"])
 ! follow suggestions
 x.com##aside[aria-label="Who to follow"]
+! everything in the right column (news, who to follow, footer), but keep the search box if it is there
+x.com##main ~ aside:not(:has(input))
+x.com##main ~ aside :has(input) ~ :has(h2, h3, [role="heading"], a[href^="/i/trending/"], a[href*="/i/connect_people"], a[href*="/tos"]):not([role="listbox"]):not(:has([role="listbox"]))
+! news and trend links anywhere else
+x.com##a[href^="/i/trending/"]
+! floating Grok button and its panel, Grok buttons on posts, and links to grok.com
+x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"][aria-label*="Grok"])
+x.com##[data-slot="xds-dock-launcher"][aria-label*="Grok"]
+x.com##[data-slot="xds-dock-panel"][aria-label="Grok"]
+x.com##button[aria-label*="Grok"]:not([aria-label*="Prevent"]):not([aria-label*="Block"])
+! anything clickable that carries X's own Grok logo: posts, profiles, photos, menus (works in any language)
+x.com##button:has(svg[data-icon^="icon-logo-grok"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com##button:has(svg[data-icon^="icon-grok-"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com##a:has(svg[data-icon^="icon-logo-grok"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com##a:has(svg[data-icon^="icon-grok-"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com##[role="menuitem"]:has(svg[data-icon^="icon-logo-grok"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com##[role="menuitem"]:has(svg[data-icon^="icon-grok-"]):not([aria-label*="Prevent"]):not([aria-label*="Block"])
+x.com#?#button:has-text(/\b(with|Ask) Grok\b/)
+! posts written by @grok, and posts that mention or tag it
+x.com##main li[data-index]:has(article a[href$="/grok" i])
+x.com##main li[data-key]:has(article a[href$="/grok" i])
+x.com#?#main article:has-text(/@grok\b/i)
+x.com##a[href*="//grok.com"]
+! Explore: keep only the Sports tab
+x.com##main a[href*="/explore/tabs/"]:not([href*="/explore/tabs/sports"])
+x.com##main a[role="tab"][href="/explore"]
 
 ! === X / Twitter, old web app (kept for accounts that have not been moved yet)
 ! annoying sections and unnecessary recommendations
@@ -268,6 +294,112 @@ web.whatsapp.com#?#button[data-navbar-item] svg > title:has-text(/^wds-ic-status
 web.whatsapp.com#?#button[data-navbar-item]:has(title:has-text(/^wds-ic-status/))
 ! the coloured ring around profile photos
 web.whatsapp.com##svg:has(> g[data-testid="status-ring-broken"])
+
+! === Recommendations and AI features, all sites ===
+! X: follow suggestions inside the timeline ("Discover more" under posts needs the userscript)
+x.com##main li[data-index]:has(a[href*="/i/connect_people"])
+x.com##main li[data-key]:has(a[href*="/i/connect_people"])
+x.com##[aria-label="Open Grok Bot"]
+x.com##[aria-label="Grok Bot"]
+! Facebook: suggested pages and groups in the feed (collapsed, so the feed keeps loading)
+facebook.com##div[aria-posinset]:has([aria-label="Suggested pages"]) {height: 0 !important; overflow: hidden !important;}
+facebook.com#$#div[aria-posinset]:has([aria-label="Suggested pages"]) { height: 0 !important; overflow: hidden !important; }
+facebook.com##div[aria-posinset]:has([href="/groups/discover/"]) {height: 0 !important; overflow: hidden !important;}
+facebook.com#$#div[aria-posinset]:has([href="/groups/discover/"]) { height: 0 !important; overflow: hidden !important; }
+facebook.com##article[data-ft*="originated_from_recommendation"]
+! Facebook mobile site (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+facebook.com#?#div[data-tracking-duration-id] .native-text > span:has-text(/^(Suggested for you|Suggested post|Disarankan untuk Anda|People you may know|Orang yang mungkin Anda kenal)/):upward(div[data-tracking-duration-id])
+facebook.com#?#div[data-tracking-duration-id]:has(.native-text > span:has-text(/^(Suggested for you|Suggested post|Disarankan untuk Anda|People you may know|Orang yang mungkin Anda kenal)/))
+! Facebook and Instagram: Meta AI
+facebook.com,instagram.com##a[href*="//www.meta.ai"]
+facebook.com,instagram.com##a[href^="https://meta.ai"]
+facebook.com,instagram.com##[role="button"][aria-label="Meta AI"]
+facebook.com,instagram.com##a[aria-label="Meta AI"]
+facebook.com,instagram.com##button[aria-label="Meta AI"]
+facebook.com,instagram.com##[aria-label="Ask Meta AI"]:not(input):not(textarea):not([contenteditable])
+! Instagram: suggested posts in the feed (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+instagram.com#?#article span:has-text(/^(Suggested for you|Disarankan untuk Anda)$/):upward(article)
+instagram.com#?#article:has(span:has-text(/^(Suggested for you|Disarankan untuk Anda)$/))
+! Instagram: the "Suggested for you" people box beside the feed
+instagram.com##div[class]:has(> div[class]:first-child > a[href="/explore/people/"])
+! WhatsApp Web: Meta AI buttons, by name and by icon (icon rules: Brave, uBlock Origin, AdGuard first; Adblock Plus second)
+web.whatsapp.com##div:has(> button[data-navbar-item][aria-label="Meta AI"])
+web.whatsapp.com##div:has(> button[data-navbar-item][aria-label="Muse"])
+web.whatsapp.com##button[aria-label="Meta AI"]
+web.whatsapp.com##button[aria-label="Ask Meta AI"]
+web.whatsapp.com#?#button svg > title:has-text(/^wds-ic-(ai(-filled|-chat)?|logo-meta-ai(-color)?|logo-hatch-filled)$/):upward(button)
+web.whatsapp.com#?#button:has(title:has-text(/^wds-ic-(ai(-filled|-chat)?|logo-meta-ai(-color)?|logo-hatch-filled)$/))
+! YouTube: related videos, videos over the end of the player, recommendation surveys
+youtube.com###secondary #related
+youtube.com###below > #related
+youtube.com##.ytp-endscreen-content
+youtube.com##.ytp-ce-element
+youtube.com##.ytp-fullscreen-grid-main-content
+youtube.com##.ytp-suggested-action-badge-expanded
+youtube.com###dismissible:has(> div > div > h2[aria-label="Recommendations not quite right?"])
+youtube.com##ytd-talk-to-recs-flow-renderer
+youtube.com##.YtdTalkToRecsFlowRendererHost
+youtube.com##.related-items-container
+youtube.com##[section-identifier="related-items"]
+! YouTube: Ask (Gemini) button, its panel, and AI summaries
+youtube.com##[aria-label="Ask YouTube"]
+youtube.com##yt-video-description-youchat-section-view-model
+youtube.com##ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"]
+youtube.com##ytd-watch-metadata yt-button-view-model:has(button[aria-label="Ask"])
+youtube.com#?#ytd-expandable-metadata-renderer:has-text(/^\s*(AI )?Summary/)
+! Reddit: Reddit Answers (AI), trending searches, recommended posts
+reddit.com###answers-nav-button
+reddit.com##a[href^="/answers"]
+reddit.com##[id^="answers-suggested-queries"]
+reddit.com##.search-answers-preview-section
+reddit.com##main > div:has(conversation-snapshot-text-clamp)
+reddit.com###search-dropdown-results-container > div:has(svg[icon-name="trend"])
+reddit.com#?#article [slot="credit-bar"] span:has-text(/^\s*(Suggested for you|Because you|Similar to r\/|Popular (near|on) )/):upward(article)
+reddit.com#?#article:has([slot="credit-bar"] span:has-text(/^\s*(Suggested for you|Because you|Similar to r\/|Popular (near|on) )/))
+! comic sites: trending boxes
+mgkomik.*###trendingBox
+genztoons.*##section:has(#trending-today)
+asurascans.com##[id="home-main"] > div:has(.embla-trending)
+
+! === Vertical short videos: YouTube Shorts and Reels ===
+! (the userscript also opens a Shorts link in the normal player)
+youtube.com##ytd-reel-shelf-renderer
+youtube.com##ytd-rich-shelf-renderer[is-shorts]
+youtube.com##ytd-rich-section-renderer:has(a[href^="/shorts/"])
+youtube.com##grid-shelf-view-model:has(a[href^="/shorts/"])
+youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
+youtube.com##ytd-mini-guide-entry-renderer:has(a[title="Shorts"])
+youtube.com##ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+youtube.com##[tab-title="Shorts"]
+youtube.com##ytd-video-renderer:has(a[href^="/shorts/"])
+youtube.com##ytd-rich-item-renderer:has(a[href^="/shorts/"])
+youtube.com##ytd-grid-video-renderer:has(a[href^="/shorts/"])
+youtube.com##ytd-compact-video-renderer:has(a[href^="/shorts/"])
+youtube.com##yt-lockup-view-model:has(a[href^="/shorts/"])
+youtube.com##ytm-video-with-context-renderer:has(a[href^="/shorts/"])
+youtube.com##ytm-rich-item-renderer:has(a[href^="/shorts/"])
+youtube.com##ytm-rich-section-renderer:has(a[href^="/shorts/"])
+youtube.com##ytm-reel-shelf-renderer
+youtube.com##ytm-shorts-lockup-view-model
+youtube.com##ytm-pivot-bar-item-renderer:has(> .pivot-shorts)
+! Facebook: reels boxes in the feed, Reels tab on profiles
+facebook.com##div[aria-posinset]:has([aria-label="Reels"]) {height: 0 !important; overflow: hidden !important;}
+facebook.com#$#div[aria-posinset]:has([aria-label="Reels"]) { height: 0 !important; overflow: hidden !important; }
+facebook.com##a[href*="sk=reels_tab"]
+facebook.com##a[role="tab"][href*="/reels"]
+! Instagram: Reels tab on profiles, reels in Explore and profile grids (videos in the feed stay)
+instagram.com##main a[href$="/reels/"]
+instagram.com##main a[href*="/reel/"]:has(img):not(article a)
+
+! === Images and videos the site itself labels as AI-made ===
+! (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+x.com##main li[data-index]:has(article a[href*="grok.com/imagine"])
+x.com#?#main article span:has-text(/^(Made with AI|Dibuat dengan AI)$/):upward(article)
+x.com#?#main article:has(span:has-text(/^(Made with AI|Dibuat dengan AI)$/))
+instagram.com#?#article span:has-text(/^(AI info|Info AI)$/):upward(article)
+instagram.com#?#article:has(span:has-text(/^(AI info|Info AI)$/))
+facebook.com#?#div[aria-posinset] span:has-text(/^(AI info|Info AI)$/):upward(div[aria-posinset])
+facebook.com#?#div[aria-posinset]:has(span:has-text(/^(AI info|Info AI)$/))
 
 ! === iklan komik bajakan
 mgkomik.*##[src*="/content"]
