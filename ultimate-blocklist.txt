@@ -84,6 +84,26 @@ rbtvplus.*,rbtvplus19.*##a[class="tab-sports-more-item"]
 808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#button[class="tab-item"]:has-text(Tips)
 808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#.search-button:has-text(Odds)
 808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[class="hdn-box"]
+! JalaLive (jala4drj, jalae6 and whatever comes next), recognised by its icon files. Desktop and phone site.
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .adver
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .upadn
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .upsplo-bos
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .hongbao1e
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .videcons-gg
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .videcons-danmaku
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .live-funst
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .anchor-shouji
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .el-dialog
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .el-overlay
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) [id="playerTabs"]
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .rightListBox
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .van-overlay
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .maskClass
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .noticebar
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .kpgg-box
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .bottomDownload
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .topDownloadBox .rightcon
+##html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .kehucontainer
 jalahs77.com##.hongbao1e
 jalahs77.com##.el-dialog
 jalahs77.com##.upadn
@@ -517,6 +537,10 @@ instagram.com#?#article:has-text(/(paid partnership|kemitraan berbayar) (with|de
 ||wolfgacor.org^$document
 ||dash26526.site^
 ||dash26526.site^$document
+||spb342.vip^
+||spb342.vip^$document
+||spb126.com^
+||spb126.com^$document
 ||seroja189.org^
 ||seroja189.org^$document
 ||junimedclk.com^

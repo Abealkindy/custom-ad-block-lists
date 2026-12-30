@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ultimate Personal Blocker
 // @namespace    https://github.com/Abealkindy/custom-ad-block-lists
-// @version      1.10.0
+// @version      1.11.0
 // @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
 // @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
 // @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
@@ -22,7 +22,7 @@
 // @match        *://*.manhwahentai.me/*
 // @match        *://*.asurascans.com/*
 // @match        *://*.genztoons.org/*
-// @include      /^https?:\/\/([^\/]+\.)?(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jalahs|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
+// @include      /^https?:\/\/([^\/]+\.)?(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jala(?:live|hs|[a-z]{0,2}\d)|jllive|idlixku|mgkomik|asuracomic|asura|genztoons|ikiru)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
 // @include      /^https?:\/\/[^\/]*(komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id)[^\/]*\//
 // @exclude      /^https?:\/\/([^\/]+\.)?(webtoons|shueisha|mangatoon|tappytoon|lezhin|lezhinus|comixology|cartoonnetwork|comico)\.[a-z.]+(:\d+)?\//
 // @run-at       document-start
@@ -53,7 +53,7 @@
   const host = location.hostname;
   const isHost = (d) => host === d || host.endsWith('.' + d);
   const COMIC = /komik|comic|manga|manhwa|manhua|scans?\b|scanlation|toon|kiryuu|ikiru|asura|shinigami|kumapoi|\bmaid\.my\.id|\bnatsu\.id/;
-  const STREAM = /(^|\.)(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jalahs|jllive)[a-z0-9-]*\./;
+  const STREAM = /(^|\.)(808fubo|808ball|808onlive|808live|808score|score808|livesports808|keelalive|tigoals|rbtvplus|jala(?:live|hs|[a-z]{0,2}\d)|jllive)[a-z0-9-]*\./;
   const ON = {
     x: isHost('x.com'),
     fb: isHost('facebook.com'),
@@ -96,6 +96,25 @@
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="item"]',
       'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="tab-sports-more-item"]',
       '.czlll-rlselse',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .adver',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .upadn',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .upsplo-bos',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .hongbao1e',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .videcons-gg',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .videcons-danmaku',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .live-funst',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .anchor-shouji',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .el-dialog',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .el-overlay',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) [id="playerTabs"]',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .rightListBox',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .van-overlay',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .maskClass',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .noticebar',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .kpgg-box',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .bottomDownload',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .topDownloadBox .rightcon',
+      'html:has(> head > link:is([href="./idn.ico"], [href="./yn.ico"], [href="./manifest-yn.json"])) .kehucontainer',
       '.blox.mlb.kln',
       '.blox.kln',
       '#teaser3:has(.kln)',
@@ -892,6 +911,12 @@
   }
 
   // ---------------------------------------------------------------- streaming sites
+  // Hiding a pop-up on JalaLive can leave the page locked behind it.
+  if (CONFIG.hideElements && ON.stream) {
+    const unlock = document.createElement('style');
+    unlock.textContent = 'body.el-popup-parent--hidden, body.van-overflow-hidden { overflow: auto !important; width: auto !important; }';
+    (document.head || document.documentElement).append(unlock);
+  }
   if (CONFIG.blockStreamPopups && ON.stream) {
     // The sites open their own match pages this way too, so those still work.
     const openWindow = window.open;
@@ -929,7 +954,7 @@
   // Betting sites already known, plus every site a banner on this comic site has led to.
   const BAD_KEY = 'upb-ad-sites';
   const SHORTENER = /(^|\.)(cutt\.ly|bit\.ly|s\.id|tinyurl\.com|t\.ly|rebrand\.ly|shorturl\.at|linktr\.ee|heylink\.me|is\.gd)$/;
-  const badHosts = new Set(['100prod.com', 'akseskaiko.cam', 'bergurukecina.fun', 'akseskdslot.net', 'kdslot2226.online', 'goid.space', 'goratu.site', 'injd.site', 'kegz.site', 'menujupenta.site', 'orangarab.fun', 'terbangrusia.site', 'wolfgacor.org', 'dash26526.site', 'seroja189.org', 'junimedclk.com', 'survey-twist.com']);
+  const badHosts = new Set(['100prod.com', 'akseskaiko.cam', 'bergurukecina.fun', 'akseskdslot.net', 'kdslot2226.online', 'goid.space', 'goratu.site', 'injd.site', 'kegz.site', 'menujupenta.site', 'orangarab.fun', 'terbangrusia.site', 'wolfgacor.org', 'dash26526.site', 'spb342.vip', 'spb126.com', 'seroja189.org', 'junimedclk.com', 'survey-twist.com']);
   try { for (const h of JSON.parse(localStorage.getItem(BAD_KEY) || '[]')) badHosts.add(h); } catch (e) { /* start with the known ones */ }
 
   const hostOf = (url) => { try { return new URL(url, location.href).hostname; } catch (e) { return ''; } };
