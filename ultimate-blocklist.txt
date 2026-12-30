@@ -1,0 +1,295 @@
+[Adblock Plus]
+! Title: Ultimate Personal Blocklist
+! Description: Cross-blocker list for X/Twitter, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
+! Homepage: https://github.com/Abealkindy/custom-ad-block-lists
+! Expires: 1 day
+!
+! Syntax used, so the same file works in uBlock Origin, AdGuard, Adblock Plus and Brave:
+!   ##   plain CSS, including :has()
+!   #?#  only for rules that match text with :has-text()
+!   ## with {...} and #$#  the same style fix in each blocker's own form
+
+! === streaming sites that keep changing address
+! these rules have no address: they recognise the site by a file its page always loads,
+! so they keep working when 808fubo30 becomes 808fubo31, or tigoals246 becomes tigoals247
+! 808fubo and tigoals (same site software)
+##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb
+##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-pc
+##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-mobile
+##html:has(> head > link[href$="/manifest-3rd.json"]) .gg-list
+##html:has(> head > link[href$="/manifest-3rd.json"]) .odds
+##html:has(> head > link[href$="/manifest-3rd.json"]) .detail-left-odds
+##html:has(> head > link[href$="/manifest-3rd.json"]) .single-w4
+##html:has(> head > link[href$="/manifest-3rd.json"]) [href^="/campaign.html"]
+##html:has(> head > link[href$="/manifest-3rd.json"]) [href="/contact.html"]
+##html:has(> head > link[href$="/manifest-3rd.json"]) .vjs-poster
+! rbtvplus
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .swZE09
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .YrQg2U
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .flss.MLgvpn
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) .fr-links
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="item"]
+##html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="tab-sports-more-item"]
+! ad box name shared by several of these sites
+##.czlll-rlselse
+
+! === iklan streaming olahraga bajakan
+shop##.czlll-rlselse
+shop#?#.van-tab:has-text(Taruhan)
+shop##[data-v-782d08fc]
+shop##[data-v-65c1f74c]
+shop##[data-v-ee857c74]
+xyz##.czlll-rlselse
+xyz##[data-v-65c1f74c]
+xyz##[data-v-6d90cc90]
+cfd##.czlll-rlselse
+cfd#?#.van-tab:has-text(Taruhan)
+ru##[data-v-6e6b9f26]
+ru##[data-v-2310dad8]
+ru##[data-v-3aa8e714]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com,jalahs77.com,jllivetx.com##.vjs-poster
+rbtvplus.*,rbtvplus19.*##.czlll-rlselse
+rbtvplus.*,rbtvplus19.*##.swZE09
+rbtvplus.*,rbtvplus19.*##.YrQg2U
+rbtvplus.*,rbtvplus19.*##.flss.MLgvpn
+rbtvplus.*,rbtvplus19.*##.fr-links
+rbtvplus.*,rbtvplus19.*##a[class="item"]
+rbtvplus.*,rbtvplus19.*##a[class="tab-sports-more-item"]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-0b9273f2]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-b8137b42]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-282c7241]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-c77375b8]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-4cbb90e7]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-48ba20b8]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-580f2968]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[data-v-a76f5102]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##.single-w4
+808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#.gg-tb:has-text(Top Bookmakers)
+808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#.gg-tb:has-text(perjudian)
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[href="/campaign.html?from=nav"]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[href="/contact.html"]
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##.odds
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##.detail-left-odds
+808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#button[class="tab-item"]:has-text(Odds)
+808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#button[class="tab-item"]:has-text(Tips)
+808fubo28.com,808fubo29.com,808fubo30.com,808fubo31.com,808fubo32.com,808fubo33.com,808fubo34.com,808fubo35.com,808fubo36.com,808fubo37.com,808fubo38.com,808fubo39.com,808fubo40.com,808fubo41.com,808fubo42.com,808fubo43.com,808fubo44.com,808fubo45.com,808fubo46.com,808fubo47.com,808fubo48.com,808fubo49.com,808fubo50.com,808fubo51.com,808fubo52.com,808fubo53.com,808fubo54.com,808fubo55.com,808fubo56.com,808fubo57.com,808fubo58.com,808fubo59.com,808fubo60.com,tigoals235.com,tigoals236.com,tigoals237.com,tigoals238.com,tigoals239.com,tigoals240.com,tigoals241.com,tigoals242.com,tigoals243.com,tigoals244.com,tigoals245.com,tigoals246.com,tigoals247.com,tigoals248.com,tigoals249.com,tigoals250.com,tigoals251.com,tigoals252.com,tigoals253.com,tigoals254.com,tigoals255.com,tigoals256.com,tigoals257.com,tigoals258.com,tigoals259.com,tigoals260.com,tigoals261.com,tigoals262.com,tigoals263.com,tigoals264.com,tigoals265.com,tigoals266.com,tigoals267.com,tigoals268.com,tigoals269.com,tigoals270.com,tigoals271.com,tigoals272.com,tigoals273.com,tigoals274.com,tigoals275.com,tigoals276.com,tigoals277.com,tigoals278.com,tigoals279.com,tigoals280.com,tigoals281.com,tigoals282.com,tigoals283.com,tigoals284.com,tigoals285.com,tigoals286.com,tigoals287.com,tigoals288.com,tigoals289.com,tigoals290.com,tigoals291.com,tigoals292.com,tigoals293.com,tigoals294.com,tigoals295.com,tigoals296.com,tigoals297.com,tigoals298.com,tigoals299.com,tigoals300.com#?#.search-button:has-text(Odds)
+808fubo28.com,tigoals235.com,808fubo30.com,tigoals246.com##[class="hdn-box"]
+jalahs77.com##.hongbao1e
+jalahs77.com##.el-dialog
+jalahs77.com##.upadn
+jalahs77.com##.live-funst
+jalahs77.com##[id="playerTabs"]
+jalahs77.com##.van-overlay
+jalahs77.com##.maskClass
+jalahs77.com##.noticebar
+jalahs77.com##.kpgg-box
+jalahs77.com##.el-overlay
+jalahs77.com##.videcons-danmaku
+jalahs77.com##.rightListBox
+jalahs77.com##.adver
+jllivetx.com##.cover
+idlixku.*##.min-w-0
+
+! === X / Twitter, new web app (late 2026 rebuild)
+! promotion pop-ups: Premium, SuperGrok and any other X subscription or checkout pop-up
+x.com##[data-base-ui-portal]:has([data-slot="xds-modal-surface"].x-commerce)
+x.com##[data-base-ui-portal]:has([data-slot="xds-modal-surface"] .x-commerce)
+x.com##[data-slot="xds-modal-surface"].x-commerce
+x.com##[data-slot="xds-modal-surface"]:has(.x-commerce)
+x.com##div:has(> [data-slot="xds-modal-backdrop"]):has(~ div .x-commerce)
+! other pop-ups that push Premium (skips pop-ups you can type in, such as the post composer)
+x.com##[data-base-ui-portal]:has([data-slot="xds-modal-surface"] a[href*="/i/premium_sign_up"]):not(:has([contenteditable], textarea, input))
+! X locks scrolling while a pop-up is open, so unlock it again
+! (each rule is written twice: first for Brave and Adblock Plus, then for uBlock Origin and AdGuard)
+x.com##html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) {overflow: auto !important;}
+x.com##html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) body {overflow: visible !important; height: auto !important; width: auto !important;}
+x.com#$#html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) { overflow: auto !important; }
+x.com#$#html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) body { overflow: visible !important; height: auto !important; width: auto !important; }
+! trending topics and news
+x.com##li:has(> a[href^="/i/trending/"])
+! follow suggestions
+x.com##aside[aria-label="Who to follow"]
+
+! === X / Twitter, old web app (kept for accounts that have not been moved yet)
+! annoying sections and unnecessary recommendations
+! blocks any header that usually shown in an annoying section such as "Discover More", etc.
+x.com##div[data-testid=cellInnerDiv]:has(h2)
+! blocks both trend and lists items in explore, search, and timeline
+x.com##div[data-testid=cellInnerDiv]:has(div[data-testid="trend"])
+x.com##div[data-testid=cellInnerDiv]:has(div[data-testid="listCell"])
+! blocks unnecessary follow recommendations in user profile, explore, and timeline
+x.com##[aria-label$="’s posts"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])
+x.com##[aria-label$="’s posts"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])
+x.com##[aria-label="Timeline: Explore"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])
+x.com##[aria-label="Timeline: Explore"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])
+x.com##[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])
+x.com##[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])
+x.com##[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])
+x.com##[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])
+! blocks "Show More" that leads into explore page from your timeline
+x.com##[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/explore"])
+x.com##[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/explore"])
+! blocks any suggested post below any comment section
+x.com##[aria-label$="Timeline: Conversation"] div[data-testid=cellInnerDiv]:has(h2) ~ div
+
+! block most of annoying grok slop features (except translation), annoying premium promos, and big ass distracting section like Trending from your timeline
+x.com#?#div[data-testid=cellInnerDiv]:has-text(Made with)
+x.com##[href*="/i/grok"]
+x.com##[href*="/i/premium_sign_up"]
+x.com##[aria-label*="Grok actions"]
+x.com##[aria-label*="Profile Summary"]
+x.com##.css-g5y9jx.r-1777fci.r-1wzrnnt
+x.com##.css-175oi2r.r-1777fci.r-1wzrnnt
+x.com##[data-testid*="grokImgGen"]
+x.com##.css-g5y9jx.r-rki7wi.r-1ba6zt5.r-u8s1d
+x.com##.css-175oi2r.r-rki7wi.r-1ba6zt5.r-u8s1d
+x.com##[data-testid*="GrokDrawer"]
+x.com##.css-g5y9jx.r-1s2bzr4.r-dnmrzs.r-bnwqim
+x.com##.css-g5y9jx.r-kemksi.r-1kqtdi0.r-1867qdf.r-1phboty.r-rs99b7.r-1ifxtd0.r-1udh08x
+x.com##.css-g5y9jx.r-1habvwh.r-kemksi.r-1kqtdi0.r-1q9bdsx.r-rs99b7.r-1ssbvtb.r-1mmae3n.r-3pj75a
+x.com##.css-g5y9jx.r-1awozwy.r-g2wdr4.r-1kqtdi0.r-1867qdf.r-rs99b7.r-18u37iz.r-1wtj0ep.r-knv0ih.r-1mmae3n.r-3o4zer.r-1loqt21.r-1ny4l3l
+x.com##.css-175oi2r.r-1s2bzr4.r-dnmrzs.r-bnwqim
+x.com##.css-175oi2r.r-kemksi.r-1kqtdi0.r-1867qdf.r-1phboty.r-rs99b7.r-1ifxtd0.r-1udh08x
+x.com##.css-175oi2r.r-1habvwh.r-kemksi.r-1kqtdi0.r-1q9bdsx.r-rs99b7.r-1ssbvtb.r-1mmae3n.r-3pj75a
+x.com##.css-175oi2r.r-1awozwy.r-g2wdr4.r-1kqtdi0.r-1867qdf.r-rs99b7.r-18u37iz.r-1wtj0ep.r-knv0ih.r-1mmae3n.r-3o4zer.r-1loqt21.r-1ny4l3l
+! apparently, this one is too strong. gotta search for more accurate filter lol
+
+! === some unblocked facebook ads and reels section
+! ads in form of post
+facebook.com##div[class="x1lliihq"]:has(div[data-ad-rendering-role="cta-"])
+facebook.com##div[class="x1lliihq"]:has(a[href^="https://l.facebook.com"])
+facebook.com##div[class="x1lliihq"]:has(a[href^="/ads/about/"])
+facebook.com#?#div[class="x1lliihq"]:has-text(Commission eligible)
+facebook.com##div[data-dcm-id="1"]:has(div[data-tracking-image-id])
+facebook.com#?#.m.vscroller.vscroller-snap.vscroller-snap-start.force-reset-scroll-height div[class="m bg-s8 vertically-snappable displayed"]:has-text(Sponsored)
+facebook.com#?#.m.vscroller.vscroller-snap.vscroller-snap-start.force-reset-scroll-height div[class="m bg-s8 vertically-snappable displayed"]:has(span[class="f19"]:has-text(/^ads?\b/i))
+! mobile site: sponsored posts in the feed (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+facebook.com#?#div[data-tracking-duration-id] .native-text > span:has-text(/^(Sponsored|Bersponsor|Ad|Iklan)\b/):upward(div[data-tracking-duration-id])
+facebook.com#?#div[data-tracking-duration-id]:has(.native-text > span:has-text(/^(Sponsored|Bersponsor|Ad|Iklan)\b/))
+! mobile site: ads between reels, in a form Brave supports
+facebook.com#?#.vertically-snappable span[class="f19"]:has-text(/^ads?\b/i):upward(.vertically-snappable)
+! ads in sidebar
+facebook.com#?#div[class="x1n2onr6 x1uc6qws xyen2ro"]:has-text(Sponsored)
+! hide reels section
+facebook.com#?#div[class="x1lliihq"]:has-text(Reels)
+facebook.com##[aria-label^="reels"]
+facebook.com##[aria-label^="Reels"]
+facebook.com##div[class="x6s0dn4 x78zum5 x1s65kcs x1n2onr6"]:has(a[href^="/reel/"])
+facebook.com#?#li[class="html-li xdj266r x14z9mp xat24cr x1lziwak xexx8yu xyri2b x18d9i69 x1c1uobl"]:has-text(Reels)
+! hide other annoyances
+facebook.com#?#div[class="x1lliihq"]:has-text(AI content)
+facebook.com#?#div[class="x1lliihq"]:has-text(Your group suggestions)
+facebook.com#?#div[class="x1lliihq"]:has-text(Suggested for you)
+facebook.com#?#div[class="x1lliihq"]:has-text(People you may know)
+facebook.com##div[data-dcm-id="1"]:has(h2)
+facebook.com#?#div[data-dcm-id="1"]:has-text(AI content)
+facebook.com#?#div[class="m fixed-container bottom"]:has-text(Open app)
+facebook.com##[aria-label^="Open app"]
+
+! === Facebook: stop timeline videos from turning into endless reels
+! timeline videos keep playing in place, but clicking one no longer opens the reels viewer
+facebook.com##[role="feed"] a[href*="/reel/"] {pointer-events: none !important;}
+facebook.com#$#[role="feed"] a[href*="/reel/"] { pointer-events: none !important; }
+facebook.com##div[class="x1lliihq"] a[href*="/reel/"] {pointer-events: none !important;}
+facebook.com#$#div[class="x1lliihq"] a[href*="/reel/"] { pointer-events: none !important; }
+! keep the mute, play and menu buttons on those videos clickable
+facebook.com##[role="feed"] a[href*="/reel/"] [role="button"] {pointer-events: auto !important;}
+facebook.com#$#[role="feed"] a[href*="/reel/"] [role="button"] { pointer-events: auto !important; }
+facebook.com##div[class="x1lliihq"] a[href*="/reel/"] [role="button"] {pointer-events: auto !important;}
+facebook.com#$#div[class="x1lliihq"] a[href*="/reel/"] [role="button"] { pointer-events: auto !important; }
+! mobile site: only keep the first video in the reels viewer
+facebook.com##.vscroller-snap .vertically-snappable ~ .vertically-snappable
+facebook.com##.vscroller-snap-start.force-reset-scroll-height > .m:not(.not-snappable) ~ .m:not(.not-snappable)
+! desktop reels viewer: no next/previous buttons, no snap scrolling
+facebook.com##[aria-label="Next Card" i]
+facebook.com##[aria-label="Previous Card" i]
+facebook.com##.x168l2et {overflow: hidden !important;}
+facebook.com#$#.x168l2et { overflow: hidden !important; }
+! links to the Reels tab
+facebook.com##a[href^="/reel/?s="]
+
+! === Instagram ads
+! sponsored posts in the feed (collapsed, not removed, so the feed keeps loading)
+instagram.com##article:has(a[href^="https://www.facebook.com/ads/"]) {height: 0 !important; overflow: hidden !important;}
+instagram.com#$#article:has(a[href^="https://www.facebook.com/ads/"]) { height: 0 !important; overflow: hidden !important; }
+! same, by the "Sponsored" label (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+instagram.com#?#article span:has-text(/^(Sponsored|Bersponsor|Ad|Iklan)$/):upward(article)
+instagram.com#?#article:has(span:has-text(/^(Sponsored|Bersponsor|Ad|Iklan)$/))
+
+! === Instagram: a reel plays on its own, with no next reel to scroll to
+instagram.com##[data-slot-key] ~ [data-slot-key]
+instagram.com##div:has(> [data-slot-key]) ~ div:has(> [data-slot-key])
+instagram.com##.x168l2et:has([data-slot-key]) {overflow: hidden !important;}
+instagram.com#$#.x168l2et:has([data-slot-key]) { overflow: hidden !important; }
+! mobile site: same idea, matched by its snap scrolling because the reel wrappers differ from desktop
+instagram.com##.x168l2et > div:has(video) ~ div:has(video)
+instagram.com##.x168l2et > div > div:has(video) ~ div:has(video)
+instagram.com##.x168l2et:has(video) {overflow: hidden !important;}
+instagram.com#$#.x168l2et:has(video) { overflow: hidden !important; }
+! links to the Reels tab
+instagram.com##a[href="/reels/"]
+
+! === Reddit ads (new and old design, desktop and mobile)
+reddit.com##article:has(> shreddit-ad-post)
+reddit.com##shreddit-ad-post
+reddit.com##shreddit-comments-page-ad
+reddit.com##shreddit-comment-tree-ad
+reddit.com##[data-faceplate-tracking-context*='"promoted":true']
+reddit.com##article:has(a[href^="https://alb.reddit.com/"])
+reddit.com##.promotedlink:not([style^="height: 1px;"])
+reddit.com##div[data-before-content="advertisement"]
+reddit.com##div[id^="sidebar-btf"]
+reddit.com##.native-ad-container
+reddit.com###ad_main_top
+! ad click and view tracking
+||alb.reddit.com^
+! "get the app" nags on the mobile site
+reddit.com##xpromo-app-selector
+reddit.com##xpromo-top-button
+reddit.com##bottom-bar[app-link-params]
+reddit.com##[bundlename="bottom_bar_xpromo"]
+reddit.com##shreddit-async-loader[bundlename="app_selector"]
+reddit.com##[class^="configured-xpromo-bottom-sheet"]
+reddit.com###xpromo-bottom-sheet
+reddit.com##.XPromoBlockingModal
+reddit.com##.XPromoBottomBar
+reddit.com##.XPromoInFeed
+reddit.com##.XPromoPill
+reddit.com##.XPromoPopup
+! those nags can lock scrolling, so unlock it
+reddit.com##body[style*="overflow"] {overflow: auto !important;}
+reddit.com#$#body[style*="overflow"] { overflow: auto !important; }
+
+! === WhatsApp Web: hide Status (stories)
+! the Status button in the side bar, with its unread dot
+web.whatsapp.com##div:has(> button[data-navbar-item][aria-label="Status"])
+! same, by icon name, for any language (first line: Brave, uBlock Origin, AdGuard; second line: Adblock Plus)
+web.whatsapp.com#?#button[data-navbar-item] svg > title:has-text(/^wds-ic-status/):upward(button)
+web.whatsapp.com#?#button[data-navbar-item]:has(title:has-text(/^wds-ic-status/))
+! the coloured ring around profile photos
+web.whatsapp.com##svg:has(> g[data-testid="status-ring-broken"])
+
+! === iklan komik bajakan
+mgkomik.*##[src*="/content"]
+mgkomik.*##[rel*="nofollow"]
+mgkomik.*##div[id*="ads"]
+ikiru.wtf##.blox.mlb.kln
+ikiru.wtf##.max-w-7xl.w-full.mx-auto
+mangabats.com##.ads-contain-v2
+mangabats.com##.fly-ads-chapter-page
+manhwahentai.me###opt_playVideo
+asurascans.com,asuracomic.*,asura.*##astro-island[component-url*="Banner"]
+asurascans.com,asuracomic.*,asura.*##[href*="/subscription"]
+genztoons.org##[id="popup_banner"]
+
+! block annoying yt section
+youtube.com##[has-expansion-button]
+youtube.com##ytm-horizontal-card-list-renderer
+youtube.com##.ytdChipsShelfWithVideoShelfRendererHost
+! block recommendations above comment page
+youtube.com##.ytd-watch-next-secondary-results-renderer
+! mobile site: ads and promo bars
+youtube.com##ytm-rich-item-renderer:has(> ad-slot-renderer)
+youtube.com##lazy-list > ad-slot-renderer
+youtube.com##ytm-companion-slot:has(> ytm-companion-ad-renderer)
+youtube.com##ytm-mealbar.mealbar-promo-renderer

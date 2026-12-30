@@ -1,0 +1,567 @@
+// ==UserScript==
+// @name         Ultimate Personal Blocker
+// @namespace    https://github.com/Abealkindy/custom-ad-block-lists
+// @version      1.1.0
+// @description  Blocks ads, promotion pop-ups and endless reels on X, Facebook, Instagram, Reddit, WhatsApp Web, YouTube, sports streaming and comic sites
+// @homepageURL  https://github.com/Abealkindy/custom-ad-block-lists
+// @updateURL    https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
+// @downloadURL  https://raw.githubusercontent.com/Abealkindy/custom-ad-block-lists/main/ultimate-blocker.user.js
+// @match        *://x.com/*
+// @match        *://*.x.com/*
+// @match        *://*.facebook.com/*
+// @match        *://*.instagram.com/*
+// @match        *://*.reddit.com/*
+// @match        *://*.youtube.com/*
+// @match        *://web.whatsapp.com/*
+// @match        *://*.shop/*
+// @match        *://*.xyz/*
+// @match        *://*.cfd/*
+// @match        *://*.ru/*
+// @match        *://*.ikiru.wtf/*
+// @match        *://*.mangabats.com/*
+// @match        *://*.manhwahentai.me/*
+// @match        *://*.asurascans.com/*
+// @match        *://*.genztoons.org/*
+// @include      /^https?:\/\/([^\/]+\.)?(808fubo|tigoals|rbtvplus|jalahs|jllive|idlixku|mgkomik|asuracomic|asura)[a-z0-9-]*\.[a-z.]+(:\d+)?\//
+// @run-at       document-start
+// @inject-into  auto
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- settings
+  // Change true to false to switch a feature off.
+  const CONFIG = {
+    hideElements: true,        // hide ads and annoyances on the page
+    removeAdsFromData: true,   // remove ads before the site draws them (X, Facebook, Instagram)
+    closeXPromos: true,        // close X Premium / SuperGrok pop-ups (also blocks subscribing)
+    lockReels: true,           // no scrolling from one reel to the next (Facebook, Instagram)
+    loopReels: true,           // repeat the current reel instead of moving on
+    blockStreamPopups: true,   // stop streaming sites from opening new windows
+  };
+
+  const host = location.hostname;
+  const isHost = (d) => host === d || host.endsWith('.' + d);
+  const ON = {
+    x: isHost('x.com'),
+    fb: isHost('facebook.com'),
+    ig: isHost('instagram.com'),
+    reddit: isHost('reddit.com'),
+    stream: /(^|\.)(808fubo|tigoals|rbtvplus|jalahs|jllive)[a-z0-9-]*\./.test(host),
+  };
+
+  // ---------------------------------------------------------------- rules
+  // Converted from ultimate-blocklist.txt. Each group: [sites, css rules, text rules].
+  // Sites: 'x.com' covers subdomains, 'shop' covers every .shop address,
+  // and '~name' covers any address starting with that name (808fubo30, 808fubo31, ...).
+  // Text rule: [selector, text or /pattern/, ancestor to hide (optional)].
+  const RULES = [
+    [['*'], [
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-pc',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-tb-mobile',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .gg-list',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .odds',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .detail-left-odds',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .single-w4',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) [href^="/campaign.html"]',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) [href="/contact.html"]',
+      'html:has(> head > link[href$="/manifest-3rd.json"]) .vjs-poster',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .swZE09',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .YrQg2U',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .flss.MLgvpn',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) .fr-links',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="item"]',
+      'html:has(> head > link[href*="/img/rb/site.webmanifest"]) a[class="tab-sports-more-item"]',
+      '.czlll-rlselse',
+    ], [
+    ]],
+    [['shop'], [
+      '.czlll-rlselse',
+      '[data-v-782d08fc]',
+      '[data-v-65c1f74c]',
+      '[data-v-ee857c74]',
+    ], [
+      ['.van-tab', 'Taruhan'],
+    ]],
+    [['xyz'], [
+      '.czlll-rlselse',
+      '[data-v-65c1f74c]',
+      '[data-v-6d90cc90]',
+    ], [
+    ]],
+    [['cfd'], [
+      '.czlll-rlselse',
+    ], [
+      ['.van-tab', 'Taruhan'],
+    ]],
+    [['ru'], [
+      '[data-v-6e6b9f26]',
+      '[data-v-2310dad8]',
+      '[data-v-3aa8e714]',
+    ], [
+    ]],
+    [['~808fubo', '~tigoals', '~jalahs', '~jllive'], [
+      '.vjs-poster',
+    ], [
+    ]],
+    [['~rbtvplus'], [
+      '.czlll-rlselse',
+      '.swZE09',
+      '.YrQg2U',
+      '.flss.MLgvpn',
+      '.fr-links',
+      'a[class="item"]',
+      'a[class="tab-sports-more-item"]',
+    ], [
+    ]],
+    [['~808fubo', '~tigoals'], [
+      '[data-v-0b9273f2]',
+      '[data-v-b8137b42]',
+      '[data-v-282c7241]',
+      '[data-v-c77375b8]',
+      '[data-v-4cbb90e7]',
+      '[data-v-48ba20b8]',
+      '[data-v-580f2968]',
+      '[data-v-a76f5102]',
+      '.single-w4',
+      '[href="/campaign.html?from=nav"]',
+      '[href="/contact.html"]',
+      '.odds',
+      '.detail-left-odds',
+      '[class="hdn-box"]',
+    ], [
+      ['.gg-tb', 'Top Bookmakers'],
+      ['.gg-tb', 'perjudian'],
+      ['button[class="tab-item"]', 'Odds'],
+      ['button[class="tab-item"]', 'Tips'],
+      ['.search-button', 'Odds'],
+    ]],
+    [['~jalahs'], [
+      '.hongbao1e',
+      '.el-dialog',
+      '.upadn',
+      '.live-funst',
+      '[id="playerTabs"]',
+      '.van-overlay',
+      '.maskClass',
+      '.noticebar',
+      '.kpgg-box',
+      '.el-overlay',
+      '.videcons-danmaku',
+      '.rightListBox',
+      '.adver',
+    ], [
+    ]],
+    [['~jllive'], [
+      '.cover',
+    ], [
+    ]],
+    [['~idlixku'], [
+      '.min-w-0',
+    ], [
+    ]],
+    [['x.com'], [
+      '[data-base-ui-portal]:has([data-slot="xds-modal-surface"].x-commerce)',
+      '[data-base-ui-portal]:has([data-slot="xds-modal-surface"] .x-commerce)',
+      '[data-slot="xds-modal-surface"].x-commerce',
+      '[data-slot="xds-modal-surface"]:has(.x-commerce)',
+      'div:has(> [data-slot="xds-modal-backdrop"]):has(~ div .x-commerce)',
+      '[data-base-ui-portal]:has([data-slot="xds-modal-surface"] a[href*="/i/premium_sign_up"]):not(:has([contenteditable], textarea, input))',
+      'html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) {overflow: auto !important;}',
+      'html[data-base-ui-scroll-locked]:has([data-slot="xds-modal-surface"].x-commerce, [data-slot="xds-modal-surface"] .x-commerce) body {overflow: visible !important; height: auto !important; width: auto !important;}',
+      'li:has(> a[href^="/i/trending/"])',
+      'aside[aria-label="Who to follow"]',
+      'div[data-testid=cellInnerDiv]:has(h2)',
+      'div[data-testid=cellInnerDiv]:has(div[data-testid="trend"])',
+      'div[data-testid=cellInnerDiv]:has(div[data-testid="listCell"])',
+      '[aria-label$="’s posts"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])',
+      '[aria-label$="’s posts"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])',
+      '[aria-label="Timeline: Explore"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])',
+      '[aria-label="Timeline: Explore"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])',
+      '[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])',
+      '[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])',
+      '[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(button[data-testid="UserCell"])',
+      '[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/i/connect_people"])',
+      '[aria-label="Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/explore"])',
+      '[aria-label="Timeline: Your Home Timeline"] div[data-testid=cellInnerDiv]:has(a[href^="/explore"])',
+      '[aria-label$="Timeline: Conversation"] div[data-testid=cellInnerDiv]:has(h2) ~ div',
+      '[href*="/i/grok"]',
+      '[href*="/i/premium_sign_up"]',
+      '[aria-label*="Grok actions"]',
+      '[aria-label*="Profile Summary"]',
+      '.css-g5y9jx.r-1777fci.r-1wzrnnt',
+      '.css-175oi2r.r-1777fci.r-1wzrnnt',
+      '[data-testid*="grokImgGen"]',
+      '.css-g5y9jx.r-rki7wi.r-1ba6zt5.r-u8s1d',
+      '.css-175oi2r.r-rki7wi.r-1ba6zt5.r-u8s1d',
+      '[data-testid*="GrokDrawer"]',
+      '.css-g5y9jx.r-1s2bzr4.r-dnmrzs.r-bnwqim',
+      '.css-g5y9jx.r-kemksi.r-1kqtdi0.r-1867qdf.r-1phboty.r-rs99b7.r-1ifxtd0.r-1udh08x',
+      '.css-g5y9jx.r-1habvwh.r-kemksi.r-1kqtdi0.r-1q9bdsx.r-rs99b7.r-1ssbvtb.r-1mmae3n.r-3pj75a',
+      '.css-g5y9jx.r-1awozwy.r-g2wdr4.r-1kqtdi0.r-1867qdf.r-rs99b7.r-18u37iz.r-1wtj0ep.r-knv0ih.r-1mmae3n.r-3o4zer.r-1loqt21.r-1ny4l3l',
+      '.css-175oi2r.r-1s2bzr4.r-dnmrzs.r-bnwqim',
+      '.css-175oi2r.r-kemksi.r-1kqtdi0.r-1867qdf.r-1phboty.r-rs99b7.r-1ifxtd0.r-1udh08x',
+      '.css-175oi2r.r-1habvwh.r-kemksi.r-1kqtdi0.r-1q9bdsx.r-rs99b7.r-1ssbvtb.r-1mmae3n.r-3pj75a',
+      '.css-175oi2r.r-1awozwy.r-g2wdr4.r-1kqtdi0.r-1867qdf.r-rs99b7.r-18u37iz.r-1wtj0ep.r-knv0ih.r-1mmae3n.r-3o4zer.r-1loqt21.r-1ny4l3l',
+    ], [
+      ['div[data-testid=cellInnerDiv]', 'Made with'],
+    ]],
+    [['facebook.com'], [
+      'div[class="x1lliihq"]:has(div[data-ad-rendering-role="cta-"])',
+      'div[class="x1lliihq"]:has(a[href^="https://l.facebook.com"])',
+      'div[class="x1lliihq"]:has(a[href^="/ads/about/"])',
+      'div[data-dcm-id="1"]:has(div[data-tracking-image-id])',
+      '[aria-label^="reels"]',
+      '[aria-label^="Reels"]',
+      'div[class="x6s0dn4 x78zum5 x1s65kcs x1n2onr6"]:has(a[href^="/reel/"])',
+      'div[data-dcm-id="1"]:has(h2)',
+      '[aria-label^="Open app"]',
+      '[role="feed"] a[href*="/reel/"] {pointer-events: none !important;}',
+      'div[class="x1lliihq"] a[href*="/reel/"] {pointer-events: none !important;}',
+      '[role="feed"] a[href*="/reel/"] [role="button"] {pointer-events: auto !important;}',
+      'div[class="x1lliihq"] a[href*="/reel/"] [role="button"] {pointer-events: auto !important;}',
+      '.vscroller-snap .vertically-snappable ~ .vertically-snappable',
+      '.vscroller-snap-start.force-reset-scroll-height > .m:not(.not-snappable) ~ .m:not(.not-snappable)',
+      '[aria-label="Next Card" i]',
+      '[aria-label="Previous Card" i]',
+      '.x168l2et {overflow: hidden !important;}',
+      'a[href^="/reel/?s="]',
+    ], [
+      ['div[class="x1lliihq"]', 'Commission eligible'],
+      ['.m.vscroller.vscroller-snap.vscroller-snap-start.force-reset-scroll-height div[class="m bg-s8 vertically-snappable displayed"]', 'Sponsored'],
+      ['div[data-tracking-duration-id] .native-text > span', /^(Sponsored|Bersponsor|Ad|Iklan)\b/, 'div[data-tracking-duration-id]'],
+      ['.vertically-snappable span[class="f19"]', /^ads?\b/i, '.vertically-snappable'],
+      ['div[class="x1n2onr6 x1uc6qws xyen2ro"]', 'Sponsored'],
+      ['div[class="x1lliihq"]', 'Reels'],
+      ['li[class="html-li xdj266r x14z9mp xat24cr x1lziwak xexx8yu xyri2b x18d9i69 x1c1uobl"]', 'Reels'],
+      ['div[class="x1lliihq"]', 'AI content'],
+      ['div[class="x1lliihq"]', 'Your group suggestions'],
+      ['div[class="x1lliihq"]', 'Suggested for you'],
+      ['div[class="x1lliihq"]', 'People you may know'],
+      ['div[data-dcm-id="1"]', 'AI content'],
+      ['div[class="m fixed-container bottom"]', 'Open app'],
+    ]],
+    [['instagram.com'], [
+      'article:has(a[href^="https://www.facebook.com/ads/"]) {height: 0 !important; overflow: hidden !important;}',
+      '[data-slot-key] ~ [data-slot-key]',
+      'div:has(> [data-slot-key]) ~ div:has(> [data-slot-key])',
+      '.x168l2et:has([data-slot-key]) {overflow: hidden !important;}',
+      '.x168l2et > div:has(video) ~ div:has(video)',
+      '.x168l2et > div > div:has(video) ~ div:has(video)',
+      '.x168l2et:has(video) {overflow: hidden !important;}',
+      'a[href="/reels/"]',
+    ], [
+      ['article span', /^(Sponsored|Bersponsor|Ad|Iklan)$/, 'article'],
+    ]],
+    [['reddit.com'], [
+      'article:has(> shreddit-ad-post)',
+      'shreddit-ad-post',
+      'shreddit-comments-page-ad',
+      'shreddit-comment-tree-ad',
+      "[data-faceplate-tracking-context*='\"promoted\":true']",
+      'article:has(a[href^="https://alb.reddit.com/"])',
+      '.promotedlink:not([style^="height: 1px;"])',
+      'div[data-before-content="advertisement"]',
+      'div[id^="sidebar-btf"]',
+      '.native-ad-container',
+      '#ad_main_top',
+      'xpromo-app-selector',
+      'xpromo-top-button',
+      'bottom-bar[app-link-params]',
+      '[bundlename="bottom_bar_xpromo"]',
+      'shreddit-async-loader[bundlename="app_selector"]',
+      '[class^="configured-xpromo-bottom-sheet"]',
+      '#xpromo-bottom-sheet',
+      '.XPromoBlockingModal',
+      '.XPromoBottomBar',
+      '.XPromoInFeed',
+      '.XPromoPill',
+      '.XPromoPopup',
+      'body[style*="overflow"] {overflow: auto !important;}',
+    ], [
+    ]],
+    [['web.whatsapp.com'], [
+      'div:has(> button[data-navbar-item][aria-label="Status"])',
+      'svg:has(> g[data-testid="status-ring-broken"])',
+    ], [
+      ['button[data-navbar-item] svg > title', /^wds-ic-status/, 'button'],
+    ]],
+    [['~mgkomik'], [
+      '[src*="/content"]',
+      '[rel*="nofollow"]',
+      'div[id*="ads"]',
+    ], [
+    ]],
+    [['ikiru.wtf'], [
+      '.blox.mlb.kln',
+      '.max-w-7xl.w-full.mx-auto',
+    ], [
+    ]],
+    [['mangabats.com'], [
+      '.ads-contain-v2',
+      '.fly-ads-chapter-page',
+    ], [
+    ]],
+    [['manhwahentai.me'], [
+      '#opt_playVideo',
+    ], [
+    ]],
+    [['asurascans.com', '~asuracomic', '~asura'], [
+      'astro-island[component-url*="Banner"]',
+      '[href*="/subscription"]',
+    ], [
+    ]],
+    [['genztoons.org'], [
+      '[id="popup_banner"]',
+    ], [
+    ]],
+    [['youtube.com'], [
+      '[has-expansion-button]',
+      'ytm-horizontal-card-list-renderer',
+      '.ytdChipsShelfWithVideoShelfRendererHost',
+      '.ytd-watch-next-secondary-results-renderer',
+      'ytm-rich-item-renderer:has(> ad-slot-renderer)',
+      'lazy-list > ad-slot-renderer',
+      'ytm-companion-slot:has(> ytm-companion-ad-renderer)',
+      'ytm-mealbar.mealbar-promo-renderer',
+    ], [
+    ]],
+  ];
+
+  function siteMatches(site) {
+    if (site === '*') return true;
+    if (site[0] === '~') return new RegExp('(^|\\.)' + site.slice(1) + '[a-z0-9-]*\\.').test(host);
+    return isHost(site);
+  }
+  const active = RULES.filter(([sites]) => sites.some(siteMatches));
+  const cssRules = active.flatMap(([, css]) => css);
+  const textRules = active.flatMap(([, , text]) => text);
+
+  // ---------------------------------------------------------------- hiding with CSS
+  const HIDDEN = 'data-upb-hidden';
+  const css = ['[' + HIDDEN + ']{display:none!important}'].concat(
+    cssRules.map((r) => (r.endsWith('}') ? r : r + '{display:none!important}'))
+  );
+  let sheet = null;
+  let styleTag = null;
+
+  function applyStyles() {
+    if (!CONFIG.hideElements) return;
+    try {
+      if (!sheet) {
+        const s = new CSSStyleSheet();
+        // One at a time, so a selector the browser rejects cannot break the others.
+        for (const r of css) { try { s.insertRule(r, s.cssRules.length); } catch (e) { /* skip */ } }
+        sheet = s;
+      }
+      if (!document.adoptedStyleSheets.includes(sheet)) {
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+      }
+    } catch (e) {
+      const parent = document.head || document.documentElement;
+      if (!parent || (styleTag && styleTag.isConnected)) return;
+      styleTag = document.createElement('style');
+      styleTag.textContent = css.join('\n');
+      parent.appendChild(styleTag);
+    }
+  }
+
+  // ---------------------------------------------------------------- hiding by text
+  function applyTextRules() {
+    if (!CONFIG.hideElements || !textRules.length) return;
+    const found = new Set();
+    for (const [selector, text, ancestor] of textRules) {
+      for (const el of document.querySelectorAll(selector)) {
+        const content = el.textContent;
+        if (!(text instanceof RegExp ? text.test(content) : content.includes(text))) continue;
+        const target = ancestor ? el.closest(ancestor) : el;
+        if (target) found.add(target);
+      }
+    }
+    // Sites reuse elements while scrolling, so show them again once the text is gone.
+    for (const el of document.querySelectorAll('[' + HIDDEN + ']')) {
+      if (!found.has(el)) el.removeAttribute(HIDDEN);
+    }
+    for (const el of found) if (!el.hasAttribute(HIDDEN)) el.setAttribute(HIDDEN, '');
+  }
+
+  // ---------------------------------------------------------------- removing ads from data
+  const AD_HINT = /sponsored_data|SponsoredData|MarketplaceFeedAdStory|instream_video_ads|xdt_injected_|"ad_id"|promoted_?[mM]etadata|"promoted-/;
+  const isObject = (v) => v !== null && typeof v === 'object';
+
+  function isAdNode(node) {
+    if (!isObject(node)) return false;
+    if (node.__typename === 'MarketplaceFeedAdStory') return true;
+    if (node.ad && node.ad.ad_id) return true;
+    if (node.sponsored_data && node.sponsored_data.ad_id) return true;
+    if (node.story && node.story.sponsored_data && node.story.sponsored_data.ad_id) return true;
+    return Object.values(node).some((v) => isObject(v) && v.__typename === 'SponsoredData');
+  }
+
+  function isPromotedEntry(entry) {
+    if (!isObject(entry)) return false;
+    const id = entry.entry_id || entry.entryId;
+    if (typeof id === 'string' && /(^|-)promoted-/.test(id)) return true;
+    let c = entry;
+    for (let i = 0; i < 4 && isObject(c); i++) {
+      if (c.promotedMetadata || c.promoted_metadata) return true;
+      c = c.content || c.itemContent || c.item;
+    }
+    return false;
+  }
+
+  function removeAds(root) {
+    const stack = [root];
+    while (stack.length) {
+      const o = stack.pop();
+      if (!isObject(o)) continue;
+      if (ON.x) {
+        for (const key of ['entries', 'items', 'moduleItems']) {
+          if (Array.isArray(o[key]) && o[key].some(isPromotedEntry)) o[key] = o[key].filter((e) => !isPromotedEntry(e));
+        }
+      } else {
+        if (Array.isArray(o.edges) && o.edges.some((e) => isObject(e) && isAdNode(e.node))) {
+          o.edges = o.edges.filter((e) => !(isObject(e) && isAdNode(e.node)));
+        }
+        if (isAdNode(o.node)) delete o.node;
+        if (ON.fb && o.instream_video_ads) delete o.instream_video_ads;
+        if (ON.ig) {
+          if (o.xdt_injected_reels_units) delete o.xdt_injected_reels_units;
+          const stories = o.xdt_injected_story_units;
+          if (stories && Array.isArray(stories.ad_media_items)) stories.ad_media_items = [];
+        }
+      }
+      for (const key in o) if (isObject(o[key])) stack.push(o[key]);
+    }
+    return root;
+  }
+
+  function cleanData(data) {
+    try { return removeAds(data); } catch (e) { return data; }
+  }
+
+  if (CONFIG.removeAdsFromData && (ON.x || ON.fb || ON.ig)) {
+    const parse = JSON.parse;
+    JSON.parse = function (text) {
+      const data = parse.apply(this, arguments);
+      return typeof text === 'string' && text.length > 200 && AD_HINT.test(text) ? cleanData(data) : data;
+    };
+    if (typeof Response !== 'undefined') {
+      const json = Response.prototype.json;
+      Response.prototype.json = function () {
+        const result = json.apply(this, arguments);
+        return /graphql/.test(this.url) ? result.then(cleanData) : result;
+      };
+    }
+  }
+
+  // ---------------------------------------------------------------- X promotion pop-ups
+  const CLOSE_LABEL = /^(close|dismiss|not now|maybe later|no thanks|tutup|nanti saja|lain kali)$/i;
+  const triedToClose = new WeakMap();
+  let premiumPageSince = 0;
+
+  function isPromo(box) {
+    if (box.matches('.x-commerce') || box.querySelector('.x-commerce')) return true;
+    // Never touch pop-ups you can type in, such as the post composer.
+    return !!box.querySelector('a[href*="/i/premium_sign_up"]') &&
+      !box.querySelector('[contenteditable], textarea, input');
+  }
+
+  function closeXPromos() {
+    if (!ON.x || !CONFIG.closeXPromos) return;
+    const now = Date.now();
+    for (const box of document.querySelectorAll('[data-slot="xds-modal-surface"]')) {
+      if (!isPromo(box) || now - (triedToClose.get(box) || 0) < 1000) continue;
+      triedToClose.set(box, now);
+      const button = [...box.querySelectorAll('button, [role="button"]')].find((b) =>
+        CLOSE_LABEL.test((b.getAttribute('aria-label') || b.textContent || '').trim()));
+      if (button) button.click();
+      else box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+    }
+    // If the Premium page is still open after 3 seconds, go to the home feed (at most every 30 seconds).
+    if (!location.pathname.startsWith('/i/premium_sign_up')) { premiumPageSince = 0; return; }
+    if (!premiumPageSince) { premiumPageSince = now; setTimeout(closeXPromos, 3100); return; }
+    if (now - premiumPageSince < 3000) return;
+    try {
+      if (now - Number(sessionStorage.getItem('upb-home') || 0) < 30000) return;
+      sessionStorage.setItem('upb-home', String(now));
+    } catch (e) { return; }
+    location.replace('/home');
+  }
+
+  // ---------------------------------------------------------------- reels
+  const onReel = () =>
+    (ON.fb && /^\/reel\//.test(location.pathname)) || (ON.ig && /^\/reels\/(?!audio\/)/.test(location.pathname));
+
+  // Comments and other text panels may still scroll. The reel list itself may not.
+  function insideTextPanel(target) {
+    for (let el = target; el && el.nodeType === 1 && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      const style = getComputedStyle(el);
+      if (/auto|scroll/.test(style.overflowY) && !el.querySelector('video')) return true;
+    }
+    return false;
+  }
+  const isTyping = (el) => !!(el && el.closest && el.closest('input, textarea, [contenteditable]:not([contenteditable="false"])'));
+  function stop(e) { e.preventDefault(); e.stopImmediatePropagation(); }
+
+  if (CONFIG.lockReels && (ON.fb || ON.ig)) {
+    const opts = { capture: true, passive: false };
+    let startX = 0, startY = 0;
+    window.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && onReel() && !insideTextPanel(e.target)) stop(e);
+    }, opts);
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+    }, { capture: true, passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (!onReel() || e.touches.length !== 1) return;
+      const dx = Math.abs(e.touches[0].clientX - startX);
+      const dy = Math.abs(e.touches[0].clientY - startY);
+      if (dy > dx && !insideTextPanel(e.target)) stop(e);
+    }, opts);
+    window.addEventListener('keydown', (e) => {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown)$/.test(e.key) && onReel() && !isTyping(e.target) && !insideTextPanel(e.target)) stop(e);
+    }, opts);
+    window.addEventListener('click', (e) => {
+      if (!onReel() || !e.target.closest) return;
+      const b = e.target.closest('[aria-label]');
+      if (b && /^(next|previous) (card|reel|video)$|^navigate to (next|previous) reel$/i.test(b.getAttribute('aria-label'))) stop(e);
+    }, opts);
+  }
+  if (CONFIG.loopReels && (ON.fb || ON.ig)) {
+    window.addEventListener('playing', (e) => {
+      if (onReel() && e.target.tagName === 'VIDEO') e.target.loop = true;
+    }, true);
+    window.addEventListener('ended', (e) => {
+      if (!onReel() || e.target.tagName !== 'VIDEO') return;
+      e.stopImmediatePropagation();
+      e.target.currentTime = 0;
+      const p = e.target.play();
+      if (p && p.catch) p.catch(() => {});
+    }, true);
+  }
+
+  // ---------------------------------------------------------------- streaming sites
+  if (CONFIG.blockStreamPopups && ON.stream) window.open = () => null;
+
+  // ---------------------------------------------------------------- Reddit scroll locks
+  function unlockReddit() {
+    if (ON.reddit && document.body) document.body.classList.remove('scroll-disabled', 'rpl-scroll-lock', 'scroll-is-blocked');
+  }
+
+  // ---------------------------------------------------------------- run
+  let timer = 0;
+  function run() {
+    timer = 0;
+    for (const step of [applyStyles, applyTextRules, closeXPromos, unlockReddit]) {
+      try { step(); } catch (e) { console.debug('[Ultimate Personal Blocker]', e); }
+    }
+  }
+  run();
+  new MutationObserver(() => { if (!timer) timer = setTimeout(run, 200); })
+    .observe(document, { childList: true, subtree: true, characterData: true });
+})();
